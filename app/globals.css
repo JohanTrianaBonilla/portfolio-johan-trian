@@ -16,8 +16,14 @@
   --accent: #1e646e;
   --accent-hover: #15515a;
   --accent-soft: #b2d0d5;
-  --secondary: #b2a59f;
-  --secondary-soft: #d8d0cc;
+  --secondary: #c4553f;
+  --secondary-soft: rgba(207, 79, 55, 0.14);
+  /* Acento cálido (coral): botón principal, palabras clave, números. */
+  --warm: #cf4f37;
+  --warm-hover: #b8432d;
+  --warm-soft: rgba(207, 79, 55, 0.14);
+  --warm-text: #f8fafc;
+  --warm-2: #e2852f;
   --sage: #1e646e;
   --sage-soft: #b2d0d5;
   --shadow-soft: 0 16px 40px rgba(2, 52, 89, 0.1);
@@ -48,10 +54,100 @@
   --hero-shadow: 0 12px 28px rgba(2, 52, 89, 0.22);
   --hero-pattern-a: rgba(215, 221, 225, 0.68);
   --hero-pattern-b: rgba(178, 208, 213, 0.24);
+  --icon-100: #f5f5f4;
+  --icon-200: #e7e5e4;
+  --icon-300: #d6d3d1;
+  color-scheme: light;
+}
+
+/* Modo oscuro: mismas variables, otros valores. Se activa con <html data-theme="dark">. */
+html[data-theme='dark'] {
+  --bg-base: #0b1620;
+  --bg-surface: #08111a;
+  --bg-panel: #0f1d29;
+  --bg-panel-strong: rgba(17, 32, 45, 0.95);
+  --bg-soft: rgba(148, 175, 190, 0.08);
+  --bg-soft-strong: rgba(148, 175, 190, 0.15);
+  --bg-strong: #e6eef3;
+  --text-main: #e6eef3;
+  --text-soft: #9fb3c2;
+  --text-inverse: #04141c;
+  --line-soft: rgba(178, 208, 213, 0.14);
+  --line-strong: rgba(178, 208, 213, 0.26);
+  --accent: #5fb3bc;
+  --accent-hover: #7cc4cc;
+  --accent-soft: rgba(95, 179, 188, 0.4);
+  --secondary: #ff9b85;
+  --secondary-soft: rgba(255, 138, 115, 0.16);
+  --warm: #ff8a73;
+  --warm-hover: #ffa28f;
+  --warm-soft: rgba(255, 138, 115, 0.16);
+  --warm-text: #1a0b07;
+  --warm-2: #ffbb6b;
+  --sage: #5fb3bc;
+  --sage-soft: rgba(95, 179, 188, 0.25);
+  --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --shadow-strong: 0 18px 40px rgba(0, 0, 0, 0.5);
+  --section-dark-start: #071824;
+  --section-dark-mid: #0a2233;
+  --section-dark-end: #06201f;
+  --rail-bg: rgba(15, 29, 41, 0.96);
+  --rail-text: #e6eef3;
+  --rail-hover-bg: #5fb3bc;
+  --rail-hover-text: #04141c;
+  --nav-bg: rgba(11, 22, 32, 0.88);
+  --chip-bg: rgba(95, 179, 188, 0.12);
+  --chip-text: #8fd0d7;
+  --availability-bg: rgba(95, 179, 188, 0.14);
+  --availability-border: rgba(95, 179, 188, 0.35);
+  --availability-text: #8fd0d7;
+  --selection-bg: rgba(95, 179, 188, 0.3);
+  --hero-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  --hero-pattern-a: rgba(148, 175, 190, 0.05);
+  --hero-pattern-b: rgba(95, 179, 188, 0.08);
+  --icon-100: #1a2a36;
+  --icon-200: #213441;
+  --icon-300: #2a3f4d;
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Al saltar a una sección (#projects…), que el título no quede detrás de la barra fija. */
+section[id] {
+  scroll-margin-top: 8.5rem;
+}
+
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Aparición suave al hacer scroll (ver scroll-reveal.tsx). Solo si el usuario no pidió reducir movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  html.reveal-ready [data-reveal] {
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+    transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms;
+  }
+
+  html.reveal-ready [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -61,7 +157,7 @@ body {
     radial-gradient(circle at top left, var(--hero-pattern-b), transparent 28%),
     linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-base) 45%, var(--bg-surface) 100%);
   color: var(--text-main);
-  font-family: Aptos, "Segoe UI", "Trebuchet MS", sans-serif;
+  font-family: var(--font-body), "Segoe UI", system-ui, sans-serif;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
 }
@@ -98,18 +194,140 @@ a {
     inset 0 1px 0 color-mix(in srgb, var(--text-inverse) 6%, transparent);
 }
 
-.font-serif-display {
-  font-family: Cambria, Georgia, "Times New Roman", serif;
-  letter-spacing: -0.035em;
+/* Títulos: Space Grotesk (ver app/layout.tsx). */
+.font-display {
+  font-family: var(--font-display), "Segoe UI", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
-.hero-paper {
+/* Fondo del hero: manchas de color suaves (turquesa y coral) + cuadrícula tenue que se desvanece. */
+.hero-mesh {
   background:
-    linear-gradient(120deg, color-mix(in srgb, var(--bg-panel) 98%, white), color-mix(in srgb, var(--bg-base) 98%, white)),
-    linear-gradient(60deg, var(--hero-pattern-a) 12%, transparent 12.5%, transparent 87%, var(--hero-pattern-a) 87.5%, var(--hero-pattern-a)),
-    linear-gradient(120deg, var(--hero-pattern-b) 12%, transparent 12.5%, transparent 87%, var(--hero-pattern-b) 87.5%, var(--hero-pattern-b)),
-    linear-gradient(60deg, color-mix(in srgb, var(--bg-panel) 86%, transparent) 25%, transparent 25.5%, transparent 75%, color-mix(in srgb, var(--bg-panel) 86%, transparent) 75%, color-mix(in srgb, var(--bg-panel) 86%, transparent)),
-    linear-gradient(120deg, color-mix(in srgb, var(--bg-panel) 86%, transparent) 25%, transparent 25.5%, transparent 75%, color-mix(in srgb, var(--bg-panel) 86%, transparent) 75%, color-mix(in srgb, var(--bg-panel) 86%, transparent));
-  background-size: 80px 140px;
-  background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0;
+    radial-gradient(38rem 26rem at 88% 18%, color-mix(in srgb, var(--warm) 16%, transparent), transparent 70%),
+    radial-gradient(40rem 30rem at 8% 85%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-base) 100%);
+}
+
+.hero-mesh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 65% 40%, #000 15%, transparent 75%);
+  opacity: 0.7;
+}
+
+/* Tarjeta tipo editor de código: oscura en ambos temas, como un editor real. */
+.code-card {
+  background: #0d1b26;
+  border: 1px solid rgba(178, 208, 213, 0.18);
+  color: #d6e4ec;
+  box-shadow: 0 24px 50px rgba(1, 20, 32, 0.35);
+}
+
+html[data-theme='dark'] .code-card {
+  background: #10222f;
+  border-color: rgba(178, 208, 213, 0.24);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Texto con degradado turquesa → coral (palabras clave del título). */
+.text-gradient {
+  background: linear-gradient(100deg, var(--warm) 10%, var(--warm-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Portadas generadas de los proyectos: oscuras en ambos temas (como la tarjeta de código),
+   cada una con su color (data-tone). */
+.project-cover {
+  --tone: #2aa7b3;
+  --tone-2: #0f4f57;
+  color: #f4f8fa;
+  background:
+    radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--tone) 55%, transparent), transparent 70%),
+    radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--tone-2) 80%, transparent), transparent 70%),
+    #0b1821;
+}
+
+.project-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+
+.project-cover[data-tone='coral'] { --tone: #ff7a5c; --tone-2: #6b2618; }
+.project-cover[data-tone='amber'] { --tone: #f2a93b; --tone-2: #5c3a0c; }
+.project-cover[data-tone='violet'] { --tone: #8d7bff; --tone-2: #2c2266; }
+
+.project-cover .tone { color: var(--tone); }
+.project-cover .tone-bg { background-color: var(--tone); }
+
+/* Brillo al pasar el mouse: un halo turquesa que sigue al puntero (ver glow-tracker.tsx). */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glow-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 45%
+    );
+  }
+
+  .glow-card:hover::after {
+    opacity: 1;
+  }
+
+  .glow-card:hover {
+    border-color: var(--accent-soft);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
+      0 22px 50px -18px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+}
+
+/* Franja de color para alternar fondos entre secciones. */
+.section-band {
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg-base));
+  border-block: 1px solid var(--line-soft);
 }
