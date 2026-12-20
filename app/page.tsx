@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-
-import { type Language } from './_data/portfolio-content';
+import { useLanguage } from './_components/language-context';
+import { GlowTracker } from './_components/glow-tracker';
+import { ScrollReveal } from './_components/scroll-reveal';
 import {
   AboutSection,
   ContactFooter,
@@ -16,11 +16,13 @@ import {
 } from './_components/portfolio-sections';
 
 export default function Home() {
-  const [language, setLanguage] = useState<Language>('es');
+  const { language, setLanguage } = useLanguage();
   const t = content[language];
 
   return (
     <main className="relative min-h-screen overflow-hidden text-[var(--text-main)]">
+      <ScrollReveal />
+      <GlowTracker />
       <SocialRail language={language} />
 
       <section className="relative px-0 pb-16 pt-24 md:pb-24 md:pt-24">

@@ -39,116 +39,135 @@ export function SocialIcon({ id }: { id: SocialLinkId }) {
   return <LinkedInIcon />;
 }
 
+type IconTone = 'sage' | 'accent' | 'neutral';
+
+const toneClass: Record<IconTone, string> = {
+  sage: 'from-[var(--icon-200)] to-[var(--sage-soft)] text-[var(--sage)]',
+  accent: 'from-[var(--accent-soft)] to-[var(--icon-100)] text-[var(--accent)]',
+  neutral: 'from-[var(--icon-300)] to-[var(--icon-100)] text-[var(--text-main)]',
+};
+
+const svgProps = {
+  viewBox: '0 0 48 48',
+  className: 'h-9 w-9',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+} as const;
+
+/**
+ * Íconos de las skills, por nombre exacto (el mismo de `skillGroups` en portfolio-content.ts).
+ * Para una skill nueva, agrega aquí su entrada; si no tiene, se usa el hexágono genérico.
+ * Son dibujos simples de línea (no logos oficiales) y usan variables CSS: funcionan en claro y oscuro.
+ */
+const skillIcons: Record<string, { tone: IconTone; icon: React.ReactNode }> = {
+  Python: {
+    tone: 'sage',
+    icon: (
+      <svg {...svgProps}>
+        <path d="M16 12h10a5 5 0 015 5v4H17a5 5 0 01-5-5 4 4 0 014-4z" />
+        <path d="M32 36H22a5 5 0 01-5-5v-4h14a5 5 0 015 5 4 4 0 01-4 4z" />
+        <circle cx="20" cy="17" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="28" cy="31" r="1.2" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  TypeScript: {
+    tone: 'accent',
+    icon: (
+      <svg {...svgProps}>
+        <rect x="9" y="9" width="30" height="30" rx="6" />
+        <path d="M15 22h10M20 22v11" />
+        <path d="M34 23.5c-.8-1-2-1.5-3.3-1.5-1.8 0-3.2 1-3.2 2.6 0 3.6 6.8 2.2 6.8 5.9 0 1.6-1.5 2.8-3.5 2.8-1.4 0-2.7-.6-3.5-1.6" />
+      </svg>
+    ),
+  },
+  FastAPI: {
+    tone: 'sage',
+    icon: (
+      <svg {...svgProps}>
+        <circle cx="24" cy="24" r="15" />
+        <path d="M26 12l-8 14h7l-3 10 9-15h-7l2-9z" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  PostgreSQL: {
+    tone: 'neutral',
+    icon: (
+      <svg {...svgProps}>
+        <ellipse cx="24" cy="14" rx="11" ry="4.5" />
+        <path d="M13 14v10c0 2.5 4.9 4.5 11 4.5s11-2 11-4.5V14" />
+        <path d="M13 24v10c0 2.5 4.9 4.5 11 4.5s11-2 11-4.5V24" />
+      </svg>
+    ),
+  },
+  React: {
+    tone: 'sage',
+    icon: (
+      <svg {...svgProps}>
+        <circle cx="24" cy="24" r="3.2" fill="currentColor" stroke="none" />
+        <ellipse cx="24" cy="24" rx="15" ry="6.5" />
+        <ellipse cx="24" cy="24" rx="15" ry="6.5" transform="rotate(60 24 24)" />
+        <ellipse cx="24" cy="24" rx="15" ry="6.5" transform="rotate(-60 24 24)" />
+      </svg>
+    ),
+  },
+  'Tailwind CSS': {
+    tone: 'accent',
+    icon: (
+      <svg {...svgProps}>
+        <path d="M10 22c2.5-6 6-8.5 10.5-7.5 3 .7 4 3.2 6.5 4 3.2 1 6.5-.3 11-4.5-2.5 6-6 8.5-10.5 7.5-3-.7-4-3.2-6.5-4-3.2-1-6.5.3-11 4.5z" />
+        <path d="M10 33c2.5-6 6-8.5 10.5-7.5 3 .7 4 3.2 6.5 4 3.2 1 6.5-.3 11-4.5-2.5 6-6 8.5-10.5 7.5-3-.7-4-3.2-6.5-4-3.2-1-6.5.3-11 4.5z" />
+      </svg>
+    ),
+  },
+  Docker: {
+    tone: 'sage',
+    icon: (
+      <svg {...svgProps}>
+        <path d="M14 18h5v5h-5zM20 18h5v5h-5zM26 18h5v5h-5zM20 12h5v5h-5z" strokeWidth={1.6} />
+        <path d="M7 25h30c1.5 0 2.6-1.4 4-1.6-.2 1.5-1 2.6-2.3 3C36.5 33 31 37 22 37c-8 0-13-4.5-15-12z" />
+      </svg>
+    ),
+  },
+  'Git / GitHub': {
+    tone: 'neutral',
+    icon: (
+      <span className="scale-125">
+        <GitHubIcon />
+      </span>
+    ),
+  },
+  'Qdrant · RAG · LLMs': {
+    tone: 'accent',
+    icon: (
+      <svg {...svgProps}>
+        <path d="M22 8c1 7.5 3.5 10 11 11-7.5 1-10 3.5-11 11-1-7.5-3.5-10-11-11 7.5-1 10-3.5 11-11z" />
+        <path d="M35 28c.5 3.2 1.8 4.5 5 5-3.2.5-4.5 1.8-5 5-.5-3.2-1.8-4.5-5-5 3.2-.5 4.5-1.8 5-5z" />
+      </svg>
+    ),
+  },
+};
+
+const fallbackIcon = (
+  <svg {...svgProps}>
+    <path d="M24 9l12 7v16l-12 7-12-7V16l12-7z" />
+    <path d="M24 16l5 3v6l-5 3-5-3v-6l5-3z" />
+  </svg>
+);
+
 export function SkillIcon({ label }: { label: string }) {
-  const tone = label.includes('React')
-    ? 'from-stone-200 to-[var(--sage-soft)] text-[var(--sage)]'
-    : label.includes('Angular')
-      ? 'from-stone-300 to-stone-200 text-[var(--text-main)]'
-      : label.includes('HTML')
-        ? 'from-[var(--accent-soft)] to-stone-100 text-[var(--accent)]'
-        : label.includes('CSS') || label.includes('Tailwind')
-          ? 'from-[var(--sage-soft)] to-stone-100 text-[var(--sage)]'
-          : label.includes('Python') || label.includes('FastAPI') || label.includes('Spring')
-            ? 'from-[var(--sage-soft)] to-stone-200 text-[var(--sage)]'
-            : label.includes('Java') || label.includes('Git') || label.includes('Redis')
-              ? 'from-stone-300 to-[var(--accent-soft)] text-[var(--text-main)]'
-              : label.includes('Docker')
-                ? 'from-stone-200 to-[var(--sage-soft)] text-[var(--sage)]'
-                : label.includes('SQL') || label.includes('MySQL') || label.includes('Postgre')
-                  ? 'from-stone-300 to-stone-100 text-[var(--text-main)]'
-                  : 'from-[var(--accent-soft)] to-stone-100 text-[var(--accent)]';
-
-  const wrapperClass = `flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--line-soft)] bg-gradient-to-br shadow-inner ${tone}`;
-
-  if (label === 'React') {
-    return (
-      <div className={wrapperClass}>
-        <svg viewBox="0 0 48 48" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2">
-          <circle cx="24" cy="24" r="3.2" fill="currentColor" stroke="none" />
-          <ellipse cx="24" cy="24" rx="15" ry="6.5" />
-          <ellipse cx="24" cy="24" rx="15" ry="6.5" transform="rotate(60 24 24)" />
-          <ellipse cx="24" cy="24" rx="15" ry="6.5" transform="rotate(-60 24 24)" />
-        </svg>
-      </div>
-    );
-  }
-
-  if (label === 'Angular') {
-    return (
-      <div className={wrapperClass}>
-        <svg viewBox="0 0 48 48" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M24 6l14 5-2 20-12 7-12-7-2-20 14-5z" />
-          <path d="M24 15l-6 15h3l1.2-3h3.6l1.2 3h3L24 15z" fill="currentColor" stroke="none" />
-        </svg>
-      </div>
-    );
-  }
-
-  if (label === 'HTML5') {
-    return (
-      <div className={wrapperClass}>
-        <svg viewBox="0 0 48 48" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M10 8h28l-3 28-11 4-11-4-3-28z" />
-          <path d="M17 17h14M18 23h12M20 29h8" />
-        </svg>
-      </div>
-    );
-  }
-
-  if (label === 'CSS' || label === 'Tailwind CSS') {
-    return (
-      <div className={wrapperClass}>
-        <svg viewBox="0 0 48 48" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M12 25c3-5 6-7 10-7 5 0 6 3 8 5 1 1 3 2 4 2" />
-          <path d="M12 31c3-5 6-7 10-7 5 0 6 3 8 5 1 1 3 2 4 2" />
-        </svg>
-      </div>
-    );
-  }
-
-  if (label === 'JavaScript') {
-    return (
-      <div className={wrapperClass}>
-        <div className="rounded-xl bg-[var(--bg-soft-strong)] px-2 py-1 text-xs font-black tracking-tight text-[var(--text-main)]">JS</div>
-      </div>
-    );
-  }
-
-  if (label === 'Python' || label === 'FastAPI') {
-    return (
-      <div className={wrapperClass}>
-        <svg viewBox="0 0 48 48" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M16 12h10a5 5 0 015 5v4H17a5 5 0 01-5-5 4 4 0 014-4z" />
-          <path d="M32 36H22a5 5 0 01-5-5v-4h14a5 5 0 015 5 4 4 0 01-4 4z" />
-          <circle cx="20" cy="17" r="1.2" fill="currentColor" stroke="none" />
-          <circle cx="28" cy="31" r="1.2" fill="currentColor" stroke="none" />
-        </svg>
-      </div>
-    );
-  }
-
-  if (label.includes('SQL') || label.includes('MySQL') || label.includes('Postgre')) {
-    return (
-      <div className={wrapperClass}>
-        <svg viewBox="0 0 48 48" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2">
-          <ellipse cx="24" cy="15" rx="10" ry="4" />
-          <path d="M14 15v8c0 2 4.5 4 10 4s10-2 10-4v-8" />
-          <path d="M14 23v8c0 2 4.5 4 10 4s10-2 10-4v-8" />
-        </svg>
-      </div>
-    );
-  }
-
-  if (label === 'GitHub') {
-    return <div className={wrapperClass}><GitHubIcon /></div>;
-  }
+  const entry = skillIcons[label];
+  const tone = toneClass[entry?.tone ?? 'accent'];
 
   return (
-    <div className={wrapperClass}>
-      <svg viewBox="0 0 48 48" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M24 9l12 7v16l-12 7-12-7V16l12-7z" />
-        <path d="M24 16l5 3v6l-5 3-5-3v-6l5-3z" />
-      </svg>
+    <div
+      className={`flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--line-soft)] bg-gradient-to-br shadow-inner ${tone}`}
+    >
+      {entry?.icon ?? fallbackIcon}
     </div>
   );
 }
