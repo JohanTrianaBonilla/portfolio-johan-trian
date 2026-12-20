@@ -292,7 +292,7 @@ export function HeroSection({ t }: { t: PortfolioContent }) {
               </a>
               <a
                 className="rounded-md border border-[var(--line-strong)] bg-[var(--bg-panel-strong)] px-8 py-3 text-sm font-bold uppercase tracking-[0.16em] text-[var(--text-main)] transition hover:border-[var(--accent-soft)]"
-                href="/Hoja_vida_johan_triana.pdf"
+                href={t.hero.resumeHref}
                 target="_blank"
                 rel="noreferrer"
               >
