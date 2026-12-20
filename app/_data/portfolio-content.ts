@@ -296,6 +296,8 @@ export const content = {
         'Construyo aplicaciones web completas: APIs con FastAPI, bases de datos PostgreSQL e interfaces en React, e integro modelos de lenguaje cuando aportan valor.',
       description: 'Ingeniero de Sistemas en busca de mi próximo reto profesional en un equipo que construya productos reales.',
       resumeCta: 'Ver hoja de vida',
+      // PDF en public/: cada idioma abre su versión.
+      resumeHref: '/Hoja_vida_johan_triana.pdf',
       projectsCta: 'Explorar proyectos',
     },
     profile: {
@@ -437,6 +439,7 @@ export const content = {
         'I build complete web applications: FastAPI services, PostgreSQL databases, and React interfaces, and I integrate language models where they add real value.',
       description: 'Systems Engineer looking for my next professional challenge on a team that builds real products.',
       resumeCta: 'View resume',
+      resumeHref: '/CV_Johan_Triana_EN.pdf',
       projectsCta: 'Explore projects',
     },
     profile: {

@@ -59,8 +59,7 @@ no volver a mencionar prácticas ni "estudiante".
 ## Plan de mejoras (ir una por una; capturas, GIFs y demos al final)
 
 Hecho: 2 (logros con números), 4 (casos de estudio), 5 (diagramas), 8 (modo oscuro), 9 (animaciones al hacer scroll), 10 (menú con sección activa), 11 (recordar idioma), 12 (íconos de skills), 14 (SEO: metadatos, Open Graph, sitemap, robots, JSON-LD), 16 (Lighthouse), 15 (Vercel Analytics en el código; Johan debe activarlo en el panel de Vercel). Siguen:
-6 trayectoria (solo falta H&H cuando lo autorice), 7 CV (Johan primero lo actualizará en ES/EN para que coincida con el portafolio y lo pondrá en `public/`;
- ofrecer revisarlo y luego enlazar la versión en inglés cuando el sitio esté en EN), 13 formulario de contacto, y al final 1 y 3 (capturas, demos).
+6 trayectoria (solo falta H&H cuando lo autorice), 7 CV (hecho: `public/Hoja_vida_johan_triana.pdf` y `public/CV_Johan_Triana_EN.pdf`; el botón abre el de su idioma vía `hero.resumeHref`), 13 formulario de contacto, y al final 1 y 3 (capturas, demos).
 
 ## Diseño visual (rediseño en curso)
 
@@ -96,7 +95,6 @@ están desactivados en móvil a propósito. Medir en producción con PageSpeed I
 
 **Para cerrar el proyecto (Johan los dejó en pausa a propósito):**
 - 13 Formulario de contacto con **Resend** (ya lo conoce y le gusta): ruta de API en Next.js + API key en Vercel.
-- 7 CV actualizado en ES/EN en `public/` (lo prepara él).
 - 1 Capturas/GIFs de cada proyecto y 3 demos (requiere correr sus proyectos).
 - Agregar H&H cuando tenga autorización.
 
