@@ -1,47 +1,232 @@
 export type Language = 'es' | 'en';
 
+type Localized = Record<Language, string>;
+
+/**
+ * Un proyecto del portafolio. Los textos van en { es, en }; el resto se escribe una sola vez.
+ * - kind: origen del proyecto (freelance, personal, universitario). year: año o rango.
+ * - image: ruta dentro de /public (p. ej. '/projects/r-24-repuestos.png'). Si falta, se muestra un espacio reservado.
+ * - repos: botones "Código". Si privateCode es true, se muestra "Código privado" sin enlace.
+ * - demo: URL pública. Si falta, el botón "Demo" no aparece.
+ * - highlights: logros concretos, idealmente con números reales. Si está vacío, no se muestra.
+ * - Un texto que empieza por '[' se muestra resaltado como pendiente de completar.
+ */
+export type Project = {
+  id: string;
+  title: Localized;
+  kind: Localized;
+  year: string;
+  subtitle: Localized;
+  problem: Localized;
+  role: Localized;
+  stack: string[];
+  highlights?: Localized[];
+  /** Portada generada (se usa mientras no haya `image`). Solo cifras que ya estén en los logros. */
+  cover: {
+    tone: 'teal' | 'coral' | 'amber' | 'violet';
+    motif: 'shop' | 'realtime' | 'dashboard' | 'ai';
+    metric: { value: string; label: Localized };
+  };
+  /** Proyecto destacado: ocupa todo el ancho en la sección de proyectos. */
+  featured?: boolean;
+  /** Captura real: si existe, reemplaza la portada generada. */
+  image?: string;
+  repos?: { label: Localized; href: string }[];
+  privateCode?: boolean;
+  demo?: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: 'r-24-repuestos',
+    title: { es: 'R-24 Repuestos', en: 'R-24 Repuestos' },
+    kind: { es: 'Freelance', en: 'Freelance' },
+    year: '2025 – 2026',
+    subtitle: {
+      es: 'E-commerce de repuestos con asistente de IA',
+      en: 'Auto parts e-commerce with an AI assistant',
+    },
+    problem: {
+      es: 'Tienda en línea de repuestos con catálogo y stock por almacén, pagos con Nequi y gestión por roles de administrador y asesor. Incluye un asistente de IA para consultas, basado en un Corrective RAG de solo lectura sobre Qdrant.',
+      en: 'Online auto parts store with a catalog and per-warehouse stock, Nequi payments, and admin/advisor role management. It includes an AI assistant for customer queries, built as a read-only Corrective RAG over Qdrant.',
+    },
+    role: {
+      es: 'Proyecto en equipo en el que asumí gran parte del desarrollo general: conecté módulos y servicios, corregí funcionalidades que estaban rotas e implementé mejoras y funciones nuevas. La integración del asistente de IA con Qdrant la desarrolló otro integrante.',
+      en: 'Team project where I took on much of the overall development: I connected modules and services, fixed broken features, and shipped improvements and new functionality. The AI assistant’s Qdrant integration was built by another team member.',
+    },
+    stack: ['FastAPI', 'PostgreSQL', 'React 19', 'Qdrant', 'Docker'],
+    featured: true,
+    cover: {
+      tone: 'teal',
+      motif: 'shop',
+      metric: { value: '103', label: { es: 'commits míos · 66 % del total', en: 'commits of mine · 66% of total' } },
+    },
+    highlights: [
+      {
+        es: 'Autor de 103 de los 156 commits del frontend y el backend (66 %).',
+        en: 'Authored 103 of the 156 frontend and backend commits (66%).',
+      },
+      {
+        es: 'Implementé idempotencia en la facturación para evitar facturas duplicadas en los pagos.',
+        en: 'Implemented idempotent invoicing to prevent duplicate invoices on payments.',
+      },
+      {
+        es: 'API de 90 endpoints con FastAPI, protegida con JWT y rate limiting, y 26 tablas en PostgreSQL con 11 migraciones de Alembic.',
+        en: '90-endpoint FastAPI API secured with JWT and rate limiting, plus 26 PostgreSQL tables with 11 Alembic migrations.',
+      },
+      {
+        es: '29 páginas en React con acceso según el rol (administrador y asesor).',
+        en: '29 React pages with role-based access (admin and advisor).',
+      },
+    ],
+    privateCode: true,
+  },
+  {
+    id: 'cupido',
+    title: { es: 'CUPIDO', en: 'CUPIDO' },
+    kind: { es: 'Proyecto universitario', en: 'University project' },
+    year: '2025',
+    subtitle: {
+      es: 'Plataforma web de citas universitarias',
+      en: 'University dating web platform',
+    },
+    problem: {
+      es: 'Facilita la interacción entre estudiantes mediante un sistema de coincidencias dentro del entorno universitario.',
+      en: 'Helps students connect through a matching system inside the university environment.',
+    },
+    role: {
+      es: 'Proyecto universitario en equipo. Me encargué del módulo de notificaciones, diseñado con el patrón Observer.',
+      en: 'University team project. I owned the notifications module, designed around the Observer pattern.',
+    },
+    stack: ['React', 'TypeScript', 'Django REST Framework', 'Django Channels', 'Redis'],
+    cover: {
+      tone: 'coral',
+      motif: 'realtime',
+      metric: {
+        value: 'Observer',
+        label: { es: 'notificaciones en tiempo real', en: 'real-time notifications' },
+      },
+    },
+    highlights: [
+      {
+        es: 'Notificaciones en tiempo real por WebSockets con Django Channels y Redis.',
+        en: 'Real-time notifications over WebSockets with Django Channels and Redis.',
+      },
+      {
+        es: 'Patrón Observer con señales de Django: avisos automáticos de likes, chats nuevos y mensajes.',
+        en: 'Observer pattern with Django signals: automatic alerts for likes, new chats, and messages.',
+      },
+    ],
+    repos: [
+      { label: { es: 'Frontend', en: 'Frontend' }, href: 'https://github.com/JohanTrianaBonilla/cupido-frontend' },
+      { label: { es: 'Backend', en: 'Backend' }, href: 'https://github.com/JohanTrianaBonilla/cupido-backend' },
+    ],
+  },
+  {
+    id: 'frutas-rafael',
+    title: { es: 'Frutas Rafael', en: 'Frutas Rafael' },
+    kind: { es: 'Proyecto personal', en: 'Personal project' },
+    year: '2025',
+    subtitle: {
+      es: 'Sistema de gestión para un negocio',
+      en: 'Business management system',
+    },
+    problem: {
+      es: 'Centraliza la operación de un negocio en un solo sistema: inventario, ventas, contabilidad, estadísticas, clientes, roles de usuario, notificaciones y tienda en línea.',
+      en: 'Brings a business’s operations into one system: inventory, sales, accounting, statistics, customers, user roles, notifications, and an online store.',
+    },
+    role: {
+      es: 'Desarrollo completo e individual: backend, frontend, base de datos y contenedores.',
+      en: 'Built entirely on my own: backend, frontend, database, and containers.',
+    },
+    stack: ['FastAPI', 'PostgreSQL', 'React + TypeScript', 'Tailwind CSS', 'Docker'],
+    cover: {
+      tone: 'amber',
+      motif: 'dashboard',
+      metric: { value: '75', label: { es: 'endpoints · hecho 100 % por mí', en: 'endpoints · built 100% by me' } },
+    },
+    highlights: [
+      {
+        es: 'API de 75 endpoints con FastAPI y 17 tablas en PostgreSQL con 9 migraciones de Alembic.',
+        en: '75-endpoint FastAPI API and 17 PostgreSQL tables with 9 Alembic migrations.',
+      },
+      {
+        es: '37 páginas en React + TypeScript que cubren 8 módulos del negocio.',
+        en: '37 React + TypeScript pages covering 8 business modules.',
+      },
+    ],
+    privateCode: true,
+  },
+  {
+    id: 'perfiles',
+    title: {
+      es: 'Plataforma de Inteligencia de Perfiles',
+      en: 'Profile Intelligence Platform',
+    },
+    kind: { es: 'Proyecto personal', en: 'Personal project' },
+    year: '2025',
+    subtitle: {
+      es: 'Filtro ATS de hojas de vida con IA',
+      en: 'AI-powered résumé screening (ATS)',
+    },
+    problem: {
+      es: 'Clasifica las hojas de vida de los aspirantes de una empresa. Funciona como un filtro tipo ATS: el equipo de selección define las palabras clave o skills que busca y el sistema encuentra y resume los perfiles que mejor encajan.',
+      en: 'Screens job applicants’ résumés for a company. It works as an ATS-style filter: the hiring team defines the keywords or skills they need, and the system finds and summarizes the best-matching profiles.',
+    },
+    role: {
+      es: 'Desarrollo completo e individual: pipeline de datos, API, integración con IA y frontend.',
+      en: 'Built entirely on my own: data pipeline, API, AI integration, and frontend.',
+    },
+    stack: ['Python', 'FastAPI', 'Qdrant', 'LLMs', 'React'],
+    cover: {
+      tone: 'violet',
+      motif: 'ai',
+      metric: { value: '7', label: { es: 'servicios con Docker Compose', en: 'services with Docker Compose' } },
+    },
+    highlights: [
+      {
+        es: 'Pipeline ETL que extrae, transforma y carga hojas de vida en PDF, con soporte para carga masiva.',
+        en: 'ETL pipeline that extracts, transforms, and loads PDF résumés, with bulk upload support.',
+      },
+      {
+        es: 'Búsqueda semántica en Qdrant según las skills y palabras clave definidas por la empresa.',
+        en: 'Semantic search in Qdrant based on the skills and keywords defined by the company.',
+      },
+      {
+        es: 'Resúmenes de candidatos generados con LLM a partir de prompts versionados.',
+        en: 'LLM-generated candidate summaries driven by versioned prompts.',
+      },
+      {
+        es: 'Arquitectura de 7 servicios orquestados con Docker Compose.',
+        en: '7-service architecture orchestrated with Docker Compose.',
+      },
+    ],
+    repos: [
+      { label: { es: 'Repositorio', en: 'Repository' }, href: 'https://github.com/JohanTrianaBonilla/omboarding' },
+    ],
+  },
+];
+
 export const skillGroups = [
   {
-    label: {
-      es: 'Lenguajes',
-      en: 'Languages',
-    },
-    items: ['Python', 'Java', 'ASP.NET', 'JavaScript'],
+    label: { es: 'Lenguajes', en: 'Languages' },
+    items: ['Python', 'TypeScript'],
   },
   {
-    label: {
-      es: 'Frontend',
-      en: 'Frontend',
-    },
-    items: ['React', 'Angular', 'HTML5', 'CSS', 'Bootstrap', 'Tailwind CSS'],
+    label: { es: 'Backend y datos', en: 'Backend & data' },
+    items: ['FastAPI', 'PostgreSQL'],
   },
   {
-    label: {
-      es: 'Backend',
-      en: 'Backend',
-    },
-    items: ['FastAPI', 'Spring Boot'],
+    label: { es: 'Frontend', en: 'Frontend' },
+    items: ['React', 'Tailwind CSS'],
   },
   {
-    label: {
-      es: 'Bases de datos',
-      en: 'Databases',
-    },
-    items: ['MySQL', 'PostgreSQL', 'SQL Server'],
+    label: { es: 'Herramientas', en: 'Tooling' },
+    items: ['Docker', 'Git / GitHub'],
   },
   {
-    label: {
-      es: 'DevOps',
-      en: 'DevOps',
-    },
-    items: ['Git', 'GitHub', 'Docker', 'Docker Compose'],
-  },
-  {
-    label: {
-      es: 'IA y datos',
-      en: 'AI and data',
-    },
-    items: ['Redis', 'Qdrant', 'Vector search'],
+    label: { es: 'IA aplicada', en: 'Applied AI' },
+    items: ['Qdrant · RAG · LLMs'],
   },
 ] as const;
 
@@ -75,141 +260,144 @@ export const socialLinks = [
 export const content = {
   es: {
     nav: {
-      about: 'Sobre mi',
+      about: 'Sobre mí',
       projects: 'Proyectos',
       skills: 'Stack',
       experience: 'Trayectoria',
       contact: 'Contacto',
     },
+    kickers: {
+      portfolio: 'Portafolio',
+      projects: 'Trabajo seleccionado',
+      skills: 'Herramientas',
+      experience: 'Experiencia',
+      education: 'Estudios',
+      contact: 'Contacto',
+      email: 'Correo',
+    },
+    photoAlt: 'Foto de Johan Sebastian Triana Bonilla',
     hero: {
       eyebrow: 'JOHAN TRIANA',
-      kicker: 'Full Stack Developer in Progress',
-      title: 'Construyo experiencias web con presencia visual, logica solida y enfoque full stack.',
+      kicker: 'Ingeniería de Sistemas · Universidad de Pamplona',
+      title: 'Desarrollador Full Stack con IA aplicada',
+      // Parte del título que se pinta con degradado (debe aparecer tal cual dentro de `title`).
+      titleHighlight: 'IA aplicada',
+      codeCard: {
+        file: 'johan.ts',
+        variable: 'johan',
+        fields: [
+          ['rol', '"Full Stack + IA"'],
+          ['stack', '["FastAPI", "React", "Postgres"]'],
+          ['ubicacion', '"Pamplona, CO"'],
+          ['disponible', 'true'],
+        ],
+      },
       lead:
-        'Soy estudiante de Ingenieria de Sistemas y estoy construyendo mi camino profesional como desarrollador full stack.',
-      description:
-        'Me interesa integrar interfaces modernas, APIs, backend y datos en productos utiles. Actualmente busco practicas profesionales para fortalecer mi experiencia en desarrollo de software y seguir creciendo en proyectos reales.',
-      primaryCta: 'Contactame',
-      secondaryCta: 'Ver hoja de vida',
-      tertiaryCta: 'Explorar proyectos',
-      statCards: [
-        { value: 'Full Stack', label: 'Enfoque profesional' },
-        { value: 'Practicas', label: 'Buscando una oportunidad de crecimiento' },
-        { value: 'UI + API + Data', label: 'Forma en la que me gusta construir' },
-      ],
-      socialTitle: 'Conecta conmigo',
+        'Construyo aplicaciones web completas: APIs con FastAPI, bases de datos PostgreSQL e interfaces en React, e integro modelos de lenguaje cuando aportan valor.',
+      description: 'Ingeniero de Sistemas en busca de mi próximo reto profesional en un equipo que construya productos reales.',
+      resumeCta: 'Ver hoja de vida',
+      projectsCta: 'Explorar proyectos',
     },
     profile: {
-      title: 'Resumen profesional',
-      availability: 'Disponible para practicas',
-      locationLabel: 'Ubicacion',
-      locationValue: 'Pamplona, Norte de Santander',
-      profileLabel: 'Perfil',
-      profileValue:
-        'Desarrollador Full Stack enfocado en construir soluciones web completas, desde interfaces modernas hasta APIs, logica de negocio y manejo de datos.',
-      goalLabel: 'Enfoque profesional',
-      goalValue:
-        'Consolidarme como desarrollador full stack participando en productos reales con impacto, buena arquitectura y una experiencia visual bien cuidada.',
-      objectiveLabel: 'Objetivo',
-      objectiveValue:
-        'Realizar practicas profesionales y fortalecer mi experiencia en desarrollo de software mientras sigo creciendo como perfil full stack.',
+      availability: 'Disponible para trabajar',
     },
-    spotlight: {
-      badge: 'Propuesta de valor',
-      title: 'Una identidad mas fuerte para un perfil tecnico versatil.',
-      description:
-        'La idea es que desde el primer vistazo se entienda tu enfoque full stack, tu interes por construir productos completos y tu disponibilidad para practicas.',
-      cards: [
-        {
-          title: 'Frontend con presencia',
-          text: 'Interfaces limpias, responsive y con una identidad visual mas memorable.',
-        },
-        {
-          title: 'Backend conectado',
-          text: 'Experiencia integrando APIs, logica de negocio y persistencia de datos.',
-        },
-        {
-          title: 'Perfil listo para crecer',
-          text: 'Motivacion clara por aprender, aportar y evolucionar en entornos reales.',
-        },
-      ],
-    },
+    // Banda de números bajo el hero. Solo cifras verificables y propias (ver CLAUDE.md).
+    stats: [
+      { value: 4, suffix: '', label: 'Proyectos destacados' },
+      { value: 75, suffix: '+', label: 'Endpoints construidos en solitario' },
+      { value: 66, suffix: ' %', label: 'De los commits de R-24 son míos' },
+      { value: 7, suffix: '', label: 'Servicios orquestados con Docker' },
+    ],
     about: {
-      title: 'Sobre mi',
-      headline: 'Desarrollo web full stack con una meta profesional clara.',
+      title: 'Sobre mí',
+      headline: 'Del modelo de datos a la interfaz.',
       text:
-        'Soy estudiante de Ingenieria de Sistemas y tecnologo del SENA con experiencia desarrollando aplicaciones web. Mi interes principal esta en crecer como desarrollador full stack, combinando interfaces atractivas, arquitectura backend, integracion de APIs y manejo de datos para crear productos bien pensados.',
+        'Soy Ingeniero de Sistemas de la Universidad de Pamplona y tecnólogo en Análisis y Desarrollo de Sistemas de Información del SENA. Me gusta encargarme de un producto de principio a fin: diseñar la base de datos, exponer la lógica de negocio en una API y construir la interfaz. Hoy me interesa especialmente llevar la IA, como la búsqueda semántica y el RAG, a aplicaciones útiles.',
     },
     projects: {
       title: 'Proyectos destacados',
-      subtitle: 'Trabajo orientado a experiencias web, integracion de datos y soluciones con enfoque moderno.',
-      items: [
-        {
-          title: 'CUPIDO',
-          subtitle: 'Plataforma web de citas universitarias',
-          description:
-            'Sistema web desarrollado para facilitar la interaccion entre estudiantes mediante un sistema de coincidencias dentro del entorno universitario.',
-          impact:
-            'Proyecto pensado para unir UX, reglas de negocio y comunicacion entre frontend y backend en un flujo funcional.',
-          stack: ['React', 'FastAPI', 'APIs', 'Bases de datos relacionales'],
-          links: [
-            { label: 'Frontend', href: 'https://github.com/JohanTrianaBonilla/cupido-frontend' },
-            { label: 'Backend', href: 'https://github.com/JohanTrianaBonilla/cupido-backend' },
-          ],
-        },
-        {
-          title: 'Plataforma de Inteligencia de Perfiles',
-          subtitle: 'Proyecto Full Stack con IA',
-          description:
-            'Sistema de analisis y gestion de perfiles que integra procesamiento de datos, busqueda semantica y generacion de insights mediante modelos de lenguaje.',
-          impact:
-            'Combina backend, datos e IA aplicada para generar conocimiento util a partir de informacion estructurada y semantica.',
-          stack: ['Python', 'FastAPI', 'Redis', 'Qdrant', 'IA aplicada'],
-          links: [
-            { label: 'Repositorio', href: 'https://github.com/JohanTrianaBonilla/omboarding' },
-          ],
-        },
-      ],
+      subtitle: 'Aplicaciones web completas, construidas en equipo y de forma individual.',
+      problemLabel: 'Problema que resuelve',
+      roleLabel: 'Mi rol',
+      highlightsLabel: 'Logros',
+      codeLabel: 'Código',
+      privateCode: 'Código privado · disponible bajo solicitud',
+      demoLabel: 'Demo',
+      imagePlaceholder: 'Captura próximamente',
+      featuredLabel: 'Proyecto destacado',
+      caseStudyCta: 'Ver caso de estudio',
+    },
+    caseStudy: {
+      back: 'Volver a proyectos',
+      context: 'Contexto',
+      architecture: 'Arquitectura',
+      components: 'Componentes principales',
+      decisions: 'Decisiones técnicas',
+      learnings: 'Lo que aprendí',
+      screenshots: 'Capturas',
     },
     skills: {
-      title: 'Stack tecnico',
-      subtitle: 'Tecnologias presentadas con mas presencia visual para comunicar mejor tus herramientas.',
+      title: 'Stack técnico',
+      subtitle: 'Las tecnologías con las que trabajo, agrupadas por área.',
+      count: { one: 'herramienta', other: 'herramientas' },
     },
     experience: {
       title: 'Trayectoria',
       items: [
         {
-          title: 'Alcaldia Municipal de Sacama - Casanare',
-          role: 'Desarrollo de sistema de informacion',
+          title: 'Desarrollador Full Stack freelance',
+          role: 'Proyectos para clientes',
+          period: '2025 – 2026',
           bullets: [
-            'Desarrollo de sistema de informacion para gestion documental.',
-            'Apoyo en la implementacion del modelo MIPG.',
-            'Desarrollo de funcionalidades para optimizacion de procesos administrativos.',
+            'Desarrollo de R-24 Repuestos, un e-commerce de repuestos con pagos por Nequi y asistente de IA.',
+            'Conexión de módulos y servicios, corrección de funcionalidades rotas e implementación de funciones nuevas.',
+            'Idempotencia en la facturación para evitar facturas duplicadas.',
+          ],
+        },
+        {
+          title: 'Gobernación de Casanare - SIIES',
+          role: 'Seguridad de la información · práctica profesional',
+          period: '2026',
+          bullets: [
+            'Práctica en el SIIES (Sistema Integrado Inteligente de Emergencias y Seguridad).',
+            'Creación de procedimientos de seguridad de la información según la norma ISO/IEC 27001:2022, junto al equipo de trabajo.',
+            'Gestión de los niveles de acceso a los aplicativos de la entidad.',
+          ],
+        },
+        {
+          title: 'Alcaldía Municipal de Sácama - Casanare',
+          role: 'Desarrollo de sistema de información',
+          period: '2021',
+          bullets: [
+            'Desarrollo de un sistema de información para gestión documental.',
+            'Apoyo en la implementación del modelo MIPG.',
+            'Desarrollo de funcionalidades para optimizar procesos administrativos.',
           ],
         },
       ],
     },
     education: {
-      title: 'Formacion',
+      title: 'Formación',
       items: [
-        'Ingenieria de Sistemas - Universidad de Pamplona (en curso)',
-        'Tecnologo en Analisis y Desarrollo de Sistemas de Informacion - SENA Regional Boyaca (graduado, 2021)',
-        'Certificacion en Ciberseguridad - Google',
+        'Ingeniería de Sistemas - Universidad de Pamplona (requisitos de grado culminados · investidura en abril de 2027)',
+        'Tecnólogo en Análisis y Desarrollo de Sistemas de Información - SENA Regional Boyacá (graduado, 2021)',
+        'Certificación en Ciberseguridad - Google',
       ],
     },
     contact: {
       title: 'Construyamos algo con impacto',
-      text:
-        'Estoy disponible para practicas, proyectos o colaboraciones donde pueda aportar como desarrollador full stack en frontend, backend, APIs y datos.',
+      text: 'Si tienes una oferta de trabajo, un proyecto o una colaboración en mente, escríbeme.',
       email: 'Enviar correo',
       github: 'Ver GitHub',
       linkedin: 'Ver LinkedIn',
     },
-    footer: 'Portafolio bilingue enfocado en desarrollo full stack.',
+    footer: 'Hecho con Next.js y Tailwind CSS.',
     languageSwitch: {
       label: 'Idioma',
-      es: 'ES',
-      en: 'EN',
+    },
+    theme: {
+      toDark: 'Activar modo oscuro',
+      toLight: 'Activar modo claro',
     },
   },
   en: {
@@ -217,113 +405,113 @@ export const content = {
       about: 'About',
       projects: 'Projects',
       skills: 'Stack',
-      experience: 'Journey',
+      experience: 'Experience',
       contact: 'Contact',
     },
+    kickers: {
+      portfolio: 'Portfolio',
+      projects: 'Selected work',
+      skills: 'Toolkit',
+      experience: 'Career path',
+      education: 'Learning',
+      contact: 'Contact',
+      email: 'Email',
+    },
+    photoAlt: 'Photo of Johan Sebastian Triana Bonilla',
     hero: {
       eyebrow: 'JOHAN TRIANA',
-      kicker: 'Full Stack Developer in Progress',
-      title: 'I build web experiences with visual presence, solid logic, and a full stack mindset.',
+      kicker: 'Systems Engineering · Universidad de Pamplona',
+      title: 'Full Stack Developer · Applied AI',
+      titleHighlight: 'Applied AI',
+      codeCard: {
+        file: 'johan.ts',
+        variable: 'johan',
+        fields: [
+          ['role', '"Full Stack + AI"'],
+          ['stack', '["FastAPI", "React", "Postgres"]'],
+          ['location', '"Pamplona, CO"'],
+          ['available', 'true'],
+        ],
+      },
       lead:
-        'I am a Systems Engineering student shaping my professional path as a full stack developer.',
-      description:
-        'I enjoy integrating modern interfaces, APIs, backend systems, and data into useful digital products. I am currently looking for internship opportunities to strengthen my software development experience while growing through real-world projects.',
-      primaryCta: 'Contact me',
-      secondaryCta: 'View resume',
-      tertiaryCta: 'Explore projects',
-      statCards: [
-        { value: 'Full Stack', label: 'Professional focus' },
-        { value: 'Internships', label: 'Looking for a growth opportunity' },
-        { value: 'UI + API + Data', label: 'How I like to build' },
-      ],
-      socialTitle: 'Connect with me',
+        'I build complete web applications: FastAPI services, PostgreSQL databases, and React interfaces, and I integrate language models where they add real value.',
+      description: 'Systems Engineer looking for my next professional challenge on a team that builds real products.',
+      resumeCta: 'View resume',
+      projectsCta: 'Explore projects',
     },
     profile: {
-      title: 'Professional summary',
-      availability: 'Open to internships',
-      locationLabel: 'Location',
-      locationValue: 'Pamplona, Norte de Santander',
-      profileLabel: 'Profile',
-      profileValue:
-        'Full Stack Developer focused on building complete web solutions, from modern interfaces to APIs, business logic, and data handling.',
-      goalLabel: 'Professional direction',
-      goalValue:
-        'To grow into a strong full stack developer by contributing to real products with impact, solid architecture, and polished visual execution.',
-      objectiveLabel: 'Objective',
-      objectiveValue:
-        'To pursue internship opportunities and strengthen my software development experience while continuing to grow as a full stack profile.',
+      availability: 'Open to work',
     },
-    spotlight: {
-      badge: 'Value proposition',
-      title: 'A stronger identity for a versatile technical profile.',
-      description:
-        'The goal is that from the first glance, your full stack focus, product mindset, and internship availability are immediately clear.',
-      cards: [
-        {
-          title: 'Frontend with presence',
-          text: 'Clean, responsive interfaces with a stronger and more memorable identity.',
-        },
-        {
-          title: 'Connected backend',
-          text: 'Experience integrating APIs, business logic, and persistent data systems.',
-        },
-        {
-          title: 'Ready to grow',
-          text: 'Clear motivation to learn, contribute, and evolve in real working environments.',
-        },
-      ],
-    },
+    stats: [
+      { value: 4, suffix: '', label: 'Featured projects' },
+      { value: 75, suffix: '+', label: 'Endpoints built on my own' },
+      { value: 66, suffix: '%', label: 'Of R-24 commits are mine' },
+      { value: 7, suffix: '', label: 'Services orchestrated with Docker' },
+    ],
     about: {
       title: 'About me',
-      headline: 'Full stack web development with a clear professional goal.',
+      headline: 'From the data model to the interface.',
       text:
-        'I am a Systems Engineering student and SENA graduate with experience building web applications. My main goal is to grow as a full stack developer by combining strong interfaces, backend architecture, API integration, and data workflows into thoughtful products.',
+        'I am a Systems Engineer from Universidad de Pamplona and a technologist in Analysis and Development of Information Systems from SENA. I enjoy owning a product end to end: designing the database, exposing the business logic through an API, and building the interface. Right now I am especially interested in bringing AI, such as semantic search and RAG, into useful applications.',
     },
     projects: {
       title: 'Featured projects',
-      subtitle: 'Work focused on web experiences, data integration, and modern solution building.',
-      items: [
-        {
-          title: 'CUPIDO',
-          subtitle: 'University dating web platform',
-          description:
-            'A web platform designed to support interaction between students through a matching system inside the university environment.',
-          impact:
-            'Built to connect UX, business rules, and communication between frontend and backend in a functional product flow.',
-          stack: ['React', 'FastAPI', 'APIs', 'Relational databases'],
-          links: [
-            { label: 'Frontend', href: 'https://github.com/JohanTrianaBonilla/cupido-frontend' },
-            { label: 'Backend', href: 'https://github.com/JohanTrianaBonilla/cupido-backend' },
-          ],
-        },
-        {
-          title: 'Profile Intelligence Platform',
-          subtitle: 'Full Stack AI project',
-          description:
-            'A profile analysis and management platform that integrates data processing, semantic search, and insight generation with language models.',
-          impact:
-            'Combines backend engineering, data systems, and applied AI to generate useful knowledge from structured and semantic information.',
-          stack: ['Python', 'FastAPI', 'Redis', 'Qdrant', 'Applied AI'],
-          links: [
-            { label: 'Repository', href: 'https://github.com/JohanTrianaBonilla/omboarding' },
-          ],
-        },
-      ],
+      subtitle: 'Complete web applications, built in teams and on my own.',
+      problemLabel: 'What it solves',
+      roleLabel: 'My role',
+      highlightsLabel: 'Highlights',
+      codeLabel: 'Code',
+      privateCode: 'Private code · available on request',
+      demoLabel: 'Demo',
+      imagePlaceholder: 'Screenshot coming soon',
+      featuredLabel: 'Featured project',
+      caseStudyCta: 'View case study',
+    },
+    caseStudy: {
+      back: 'Back to projects',
+      context: 'Context',
+      architecture: 'Architecture',
+      components: 'Main components',
+      decisions: 'Technical decisions',
+      learnings: 'What I learned',
+      screenshots: 'Screenshots',
     },
     skills: {
       title: 'Technical stack',
-      subtitle: 'Technologies presented with stronger visual presence to better communicate your tools.',
+      subtitle: 'The technologies I work with, grouped by area.',
+      count: { one: 'tool', other: 'tools' },
     },
     experience: {
       title: 'Experience',
       items: [
         {
-          title: 'Municipality of Sacama - Casanare',
+          title: 'Freelance Full Stack Developer',
+          role: 'Client projects',
+          period: '2025 – 2026',
+          bullets: [
+            'Built R-24 Repuestos, an auto parts e-commerce with Nequi payments and an AI assistant.',
+            'Connected modules and services, fixed broken features, and shipped new functionality.',
+            'Implemented idempotent invoicing to prevent duplicate invoices.',
+          ],
+        },
+        {
+          title: 'Casanare Departmental Government - SIIES',
+          role: 'Information security · internship',
+          period: '2026',
+          bullets: [
+            'Internship at SIIES (Integrated Intelligent Emergency and Security System).',
+            'Created information security procedures based on ISO/IEC 27001:2022, together with the team.',
+            'Managed access levels for the organization’s applications.',
+          ],
+        },
+        {
+          title: 'Municipality of Sácama - Casanare',
           role: 'Information system development',
+          period: '2021',
           bullets: [
             'Built an information system for document management.',
             'Supported the implementation of the MIPG model.',
-            'Developed features focused on improving administrative processes.',
+            'Developed features to streamline administrative processes.',
           ],
         },
       ],
@@ -331,26 +519,36 @@ export const content = {
     education: {
       title: 'Education',
       items: [
-        'Systems Engineering - Universidad de Pamplona (currently studying)',
-        'Technologist in Analysis and Development of Information Systems - SENA Regional Boyaca (graduated, 2021)',
+        'Systems Engineering - Universidad de Pamplona (all degree requirements completed · commencement in April 2027)',
+        'Technologist in Analysis and Development of Information Systems - SENA Regional Boyacá (graduated, 2021)',
         'Cybersecurity Certificate - Google',
       ],
     },
     contact: {
-      title: 'Let us build something with impact',
-      text:
-        'I am available for internships, projects, or collaborations where I can contribute as a full stack developer across frontend, backend, APIs, and data.',
+      title: 'Let’s build something with impact',
+      text: 'If you have a job opportunity, a project, or a collaboration in mind, get in touch.',
       email: 'Send email',
       github: 'View GitHub',
       linkedin: 'View LinkedIn',
     },
-    footer: 'Bilingual portfolio focused on full stack development.',
+    footer: 'Built with Next.js and Tailwind CSS.',
     languageSwitch: {
       label: 'Language',
-      es: 'ES',
-      en: 'EN',
+    },
+    theme: {
+      toDark: 'Switch to dark mode',
+      toLight: 'Switch to light mode',
     },
   },
 } as const;
+
+// Si a 'es' o 'en' le falta una clave que el otro sí tiene, TypeScript da error.
+type DeepKeys<T> = T extends string ? string : { [K in keyof T]: DeepKeys<T[K]> };
+const _sameShape: DeepKeys<(typeof content)['es']> extends DeepKeys<(typeof content)['en']>
+  ? DeepKeys<(typeof content)['en']> extends DeepKeys<(typeof content)['es']>
+    ? true
+    : false
+  : false = true;
+void _sameShape;
 
 export type PortfolioContent = (typeof content)[Language];
