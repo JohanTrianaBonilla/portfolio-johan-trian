@@ -1,6 +1,6 @@
 # Johan Triana Portfolio
 
-Portafolio profesional desarrollado para presentar el perfil, proyectos, habilidades y experiencia de Johan Sebastian Triana Bonilla como estudiante de Ingenieria de Sistemas y desarrollador web full stack.
+Portafolio profesional desarrollado para presentar el perfil, proyectos, habilidades y experiencia de Johan Sebastian Triana Bonilla como Ingeniero de Sistemas y desarrollador Full Stack con IA aplicada.
 
 El proyecto fue construido con un enfoque moderno, visualmente limpio y orientado a destacar informacion profesional de forma clara, elegante y responsive.
 
