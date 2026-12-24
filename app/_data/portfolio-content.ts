@@ -82,6 +82,50 @@ export const projects: Project[] = [
     privateCode: true,
   },
   {
+    id: 'hh-platform',
+    title: { es: 'H&H Platform', en: 'H&H Platform' },
+    kind: { es: 'Freelance', en: 'Freelance' },
+    year: '2025 – 2026',
+    subtitle: {
+      es: 'Plataforma de domicilios: restaurantes, paquetería y conductores',
+      en: 'Delivery platform: restaurants, parcels, and drivers',
+    },
+    problem: {
+      es: 'Plataforma de domicilios (GuaraGO) que conecta clientes, restaurantes y conductores: pedidos de comida, envío de paquetes con varios puntos de entrega, seguimiento del pedido en tiempo real y paneles de administración por área. Se instala como app (PWA) en escritorio y móvil.',
+      en: 'Delivery platform (GuaraGO) that connects customers, restaurants, and drivers: food orders, parcel delivery with multiple drop-off points, real-time order tracking, and admin dashboards for each area. It installs as an app (PWA) on desktop and mobile.',
+    },
+    role: {
+      es: 'Proyecto freelance con otro desarrollador. Hice la mayor parte del desarrollo de frontend y backend: notificaciones en tiempo real, el flujo de paquetería con varias paradas, el panel de restaurantes y la gestión de usuarios del administrador. La base de autenticación, los permisos multirrol y la integración con Supabase los desarrolló el otro integrante.',
+      en: 'Freelance project with another developer. I did most of the frontend and backend work: real-time notifications, the multi-stop parcel flow, the restaurant dashboard, and admin user management. The authentication base, multi-role permissions, and Supabase integration were built by the other developer.',
+    },
+    stack: ['FastAPI', 'PostgreSQL', 'React + TypeScript', 'Redis', 'WebSockets', 'Docker'],
+    featured: true,
+    cover: {
+      tone: 'coral',
+      motif: 'realtime',
+      metric: { value: '313', label: { es: 'commits míos · 79 % del total', en: 'commits of mine · 79% of total' } },
+    },
+    highlights: [
+      {
+        es: 'Autor de 313 de los 397 commits del frontend y el backend (79 %).',
+        en: 'Authored 313 of the 397 frontend and backend commits (79%).',
+      },
+      {
+        es: 'Notificaciones en tiempo real por WebSocket, con Redis pub/sub para entregarlas sin importar qué worker atiende al usuario.',
+        en: 'Real-time WebSocket notifications, using Redis pub/sub to deliver them no matter which worker serves the user.',
+      },
+      {
+        es: 'Envío de paquetes con varios puntos de entrega, estado por parada y cálculo del precio del domicilio.',
+        en: 'Parcel delivery with multiple drop-off points, per-stop status, and delivery fee calculation.',
+      },
+      {
+        es: 'API de 210 endpoints en 29 módulos y 44 tablas en PostgreSQL, con JWT, rate limiting y permisos por rol.',
+        en: '210-endpoint API across 29 modules and 44 PostgreSQL tables, with JWT, rate limiting, and role-based permissions.',
+      },
+    ],
+    privateCode: true,
+  },
+  {
     id: 'cupido',
     title: { es: 'CUPIDO', en: 'CUPIDO' },
     kind: { es: 'Proyecto universitario', en: 'University project' },
@@ -205,6 +249,45 @@ export const projects: Project[] = [
       { label: { es: 'Repositorio', en: 'Repository' }, href: 'https://github.com/JohanTrianaBonilla/omboarding' },
     ],
   },
+  {
+    id: 'sistema-nutricional',
+    title: { es: 'Sistema de Gestión Nutricional', en: 'Nutrition Management System' },
+    kind: { es: 'Proyecto universitario', en: 'University project' },
+    year: '2025',
+    subtitle: {
+      es: 'Historia clínica nutricional con planes generados por IA',
+      en: 'Nutrition medical records with AI-generated meal plans',
+    },
+    problem: {
+      es: 'Ayuda a profesionales de nutrición a llevar la historia clínica de sus pacientes (antecedentes, examen físico, exámenes bioquímicos, recordatorio de 24 horas, frecuencia de consumo y tamizaje MUST) y a generar planes de alimentación con IA a partir de esos datos.',
+      en: 'Helps nutrition professionals keep their patients’ records (medical history, physical exam, lab tests, 24-hour dietary recall, food frequency, and MUST screening) and generate meal plans with AI from that data.',
+    },
+    role: {
+      es: 'Proyecto universitario en un equipo de 3 personas sin roles fijos: todos aportamos en todas las capas y nos apoyábamos cuando alguien se atascaba. Además de desarrollar, me enfoqué en revisar y corregir código y en proponer mejoras técnicas, como la autenticación con JWT y la conexión entre módulos.',
+      en: 'University project in a 3-person team with no fixed roles: we all worked across every layer and helped each other when someone got stuck. Besides building features, I focused on reviewing and fixing code and proposing technical improvements, such as JWT authentication and connecting the modules.',
+    },
+    stack: ['FastAPI', 'PostgreSQL', 'React + TypeScript', 'LangChain', 'Gemini'],
+    cover: {
+      tone: 'amber',
+      motif: 'ai',
+      metric: { value: '91', label: { es: 'endpoints · equipo de 3', en: 'endpoints · team of 3' } },
+    },
+    highlights: [
+      {
+        es: 'API de 91 endpoints con FastAPI y 19 tablas en PostgreSQL para la historia clínica nutricional.',
+        en: '91-endpoint FastAPI API and 19 PostgreSQL tables for nutrition medical records.',
+      },
+      {
+        es: 'Flujo multiagente con LangChain y Gemini: analiza los datos clínicos, los alimentos y la lista de intercambios, genera el plan, lo evalúa y lo corrige.',
+        en: 'Multi-agent flow with LangChain and Gemini: it analyzes clinical data, foods, and the exchange list, then generates, evaluates, and corrects the plan.',
+      },
+      {
+        es: '16 páginas en React con formularios por área clínica y exportación de la ficha del paciente a PDF.',
+        en: '16 React pages with forms for each clinical area and PDF export of the patient record.',
+      },
+    ],
+    privateCode: true,
+  },
 ];
 
 export const skillGroups = [
@@ -305,7 +388,7 @@ export const content = {
     },
     // Banda de números bajo el hero. Solo cifras verificables y propias (ver CLAUDE.md).
     stats: [
-      { value: 4, suffix: '', label: 'Proyectos destacados' },
+      { value: 6, suffix: '', label: 'Proyectos destacados' },
       { value: 75, suffix: '+', label: 'Endpoints construidos en solitario' },
       { value: 66, suffix: ' %', label: 'De los commits de R-24 son míos' },
       { value: 7, suffix: '', label: 'Servicios orquestados con Docker' },
@@ -352,6 +435,7 @@ export const content = {
           period: '2025 – 2026',
           bullets: [
             'Desarrollo de R-24 Repuestos, un e-commerce de repuestos con pagos por Nequi y asistente de IA.',
+            'Desarrollo de H&H, una plataforma de domicilios con restaurantes, paquetería y conductores, con notificaciones en tiempo real (WebSockets y Redis).',
             'Conexión de módulos y servicios, corrección de funcionalidades rotas e implementación de funciones nuevas.',
             'Idempotencia en la facturación para evitar facturas duplicadas.',
           ],
@@ -446,7 +530,7 @@ export const content = {
       availability: 'Open to work',
     },
     stats: [
-      { value: 4, suffix: '', label: 'Featured projects' },
+      { value: 6, suffix: '', label: 'Featured projects' },
       { value: 75, suffix: '+', label: 'Endpoints built on my own' },
       { value: 66, suffix: '%', label: 'Of R-24 commits are mine' },
       { value: 7, suffix: '', label: 'Services orchestrated with Docker' },
@@ -493,6 +577,7 @@ export const content = {
           period: '2025 – 2026',
           bullets: [
             'Built R-24 Repuestos, an auto parts e-commerce with Nequi payments and an AI assistant.',
+            'Built H&H, a delivery platform for restaurants, parcels, and drivers, with real-time notifications (WebSockets and Redis).',
             'Connected modules and services, fixed broken features, and shipped new functionality.',
             'Implemented idempotent invoicing to prevent duplicate invoices.',
           ],

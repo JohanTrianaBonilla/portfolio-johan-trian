@@ -294,4 +294,126 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
   },
+
+  'hh-platform': {
+    context: {
+      es: 'H&H Platform (GuaraGO) es una plataforma de domicilios con cuatro tipos de usuario: clientes que piden comida o envían paquetes, restaurantes que gestionan su menú, horarios y pedidos, conductores que toman y entregan órdenes, y administradores por área (logística, contabilidad, marketing y soporte). La desarrollé como freelance junto a otro desarrollador.',
+      en: 'H&H Platform (GuaraGO) is a delivery platform with four kinds of users: customers who order food or send parcels, restaurants that manage their menu, hours, and orders, drivers who pick up and deliver orders, and admins for each area (logistics, accounting, marketing, and support). I built it as a freelancer together with another developer.',
+    },
+    architecture: [
+      {
+        name: 'React · PWA',
+        detail: { es: 'TypeScript, Zustand, carga diferida', en: 'TypeScript, Zustand, lazy loading' },
+      },
+      {
+        name: 'FastAPI',
+        detail: { es: '210 endpoints · 29 módulos', en: '210 endpoints · 29 modules' },
+      },
+      {
+        name: 'PostgreSQL',
+        detail: { es: '44 tablas', en: '44 tables' },
+      },
+      {
+        name: 'Redis pub/sub',
+        detail: { es: 'Reparte avisos entre workers', en: 'Fans out alerts across workers' },
+      },
+      {
+        name: 'WebSocket',
+        detail: { es: 'Notificaciones en tiempo real', en: 'Real-time notifications' },
+      },
+    ],
+    components: [
+      { es: 'Pedidos de restaurantes con estado en tiempo real', en: 'Restaurant orders with real-time status' },
+      { es: 'Envío de paquetes con varias paradas', en: 'Multi-stop parcel delivery' },
+      { es: 'Panel del conductor: tomar órdenes y cambiar estados', en: 'Driver dashboard: take orders and update status' },
+      { es: 'Panel del restaurante: horarios, precios y calificaciones', en: 'Restaurant dashboard: hours, prices, and ratings' },
+      { es: 'Administración de usuarios (bloqueo y activación)', en: 'User administration (block and activate)' },
+      { es: 'Notificaciones para clientes, restaurantes y conductores', en: 'Notifications for customers, restaurants, and drivers' },
+    ],
+    decisions: [
+      {
+        title: { es: 'Redis pub/sub para los WebSockets', en: 'Redis pub/sub for WebSockets' },
+        text: {
+          es: 'Con varios workers, el usuario puede estar conectado a un proceso distinto del que genera el aviso. Cada notificación se publica en un canal de Redis por usuario y cada worker la entrega a sus conexiones locales.',
+          en: 'With several workers, a user may be connected to a different process than the one that creates the alert. Each notification is published to a per-user Redis channel, and every worker delivers it to its local connections.',
+        },
+      },
+      {
+        title: { es: 'Estado por parada en los paquetes', en: 'Per-stop status for parcels' },
+        text: {
+          es: 'Un envío puede tener varios puntos de entrega, así que cada parada guarda su propio estado y quién recibe, y el cliente recibe un aviso en cada cambio.',
+          en: 'A shipment can have several drop-off points, so each stop keeps its own status and recipient, and the customer is notified on every change.',
+        },
+      },
+      {
+        title: { es: 'Módulos por dominio', en: 'Domain modules' },
+        text: {
+          es: 'El backend se divide en módulos de negocio (órdenes, paquetes, pagos, conductores…) con sus propios modelos, CRUD y endpoints, lo que permite trabajar en paralelo sin pisarse.',
+          en: 'The backend is split into business modules (orders, parcels, payments, drivers…) with their own models, CRUD, and endpoints, so two people can work in parallel without stepping on each other.',
+        },
+      },
+    ],
+    learnings: [
+      {
+        es: 'Escalar notificaciones en tiempo real con Redis pub/sub.',
+        en: 'Scaling real-time notifications with Redis pub/sub.',
+      },
+      {
+        es: 'Seguridad de una API: JWT, rate limiting y permisos por rol.',
+        en: 'Securing an API: JWT, rate limiting, and role-based permissions.',
+      },
+    ],
+  },
+
+  'sistema-nutricional': {
+    context: {
+      es: 'Proyecto universitario hecho por un equipo de 3 personas. El sistema guarda la historia clínica nutricional de cada paciente y usa esos datos para que un flujo de agentes de IA proponga un plan de alimentación.',
+      en: 'University project built by a 3-person team. The system stores each patient’s nutrition record and uses that data so a flow of AI agents can propose a meal plan.',
+    },
+    architecture: [
+      {
+        name: 'React · Bootstrap',
+        detail: { es: '16 páginas · exportación a PDF', en: '16 pages · PDF export' },
+      },
+      {
+        name: 'FastAPI',
+        detail: { es: '91 endpoints', en: '91 endpoints' },
+      },
+      {
+        name: 'PostgreSQL',
+        detail: { es: '19 tablas', en: '19 tables' },
+      },
+      {
+        name: 'LangChain · Gemini',
+        detail: { es: 'Generar → evaluar → corregir', en: 'Generate → evaluate → correct' },
+      },
+    ],
+    components: [
+      { es: 'Registro de pacientes y usuarios', en: 'Patient and user registration' },
+      { es: 'Antecedentes y examen físico', en: 'Medical history and physical exam' },
+      { es: 'Exámenes bioquímicos', en: 'Lab tests' },
+      { es: 'Recordatorio de 24 horas y frecuencia de consumo', en: '24-hour recall and food frequency' },
+      { es: 'Tamizaje MUST', en: 'MUST screening' },
+      { es: 'Plan de alimentación generado con IA', en: 'AI-generated meal plan' },
+    ],
+    decisions: [
+      {
+        title: { es: 'Varios agentes en lugar de un solo prompt', en: 'Several agents instead of one prompt' },
+        text: {
+          es: 'Cada agente tiene una tarea: resumir los datos clínicos, elegir alimentos según el objetivo, usar la lista de intercambios, generar el plan y evaluarlo. Si la evaluación no lo aprueba, se reintenta y luego un agente corrector lo ajusta.',
+          en: 'Each agent has one task: summarize clinical data, pick foods for the goal, use the exchange list, generate the plan, and evaluate it. If the evaluation rejects it, it retries, and then a corrector agent adjusts it.',
+        },
+      },
+    ],
+    learnings: [
+      {
+        es: 'Orquestar varios agentes de LLM con LangChain.',
+        en: 'Orchestrating several LLM agents with LangChain.',
+      },
+      {
+        es: 'Revisar código en equipo y proponer mejoras de arquitectura y seguridad.',
+        en: 'Reviewing code as a team and proposing architecture and security improvements.',
+      },
+    ],
+  },
 };

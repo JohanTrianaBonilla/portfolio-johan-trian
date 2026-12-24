@@ -54,12 +54,15 @@ no volver a mencionar prácticas ni "estudiante".
 - Pedir confirmación antes de cualquier acción hacia fuera (push, merge, PR).
 - No atribuirle trabajo que no hizo: en R-24 Repuestos hizo gran parte del desarrollo general (conexiones, arreglo de funciones rotas, mejoras y funciones nuevas), pero la integración del asistente de IA con Qdrant la hizo otro integrante;
   CUPIDO fue un proyecto universitario con muchos integrantes y él solo hizo las notificaciones (patrón Observer);
-  Frutas Rafael y la Plataforma de Perfiles (filtro ATS de hojas de vida) los hizo completos él solo.
+  Frutas Rafael y la Plataforma de Perfiles (filtro ATS de hojas de vida) los hizo completos él solo;
+  H&H (freelance, con otro desarrollador, sergio-isidro): Johan hizo el 79 % de los commits (notificaciones con WebSockets y Redis pub/sub,
+  paquetería con varias paradas, panel de restaurantes, admin de usuarios); la base de auth, permisos multirrol, rate limiting y Supabase son del otro;
+  Sistema de Gestión Nutricional (universitario, equipo de 3 sin roles fijos): Johan desarrolló, revisó/corrigió código y propuso mejoras (JWT, conexiones).
 
 ## Plan de mejoras (ir una por una; capturas, GIFs y demos al final)
 
 Hecho: 2 (logros con números), 4 (casos de estudio), 5 (diagramas), 8 (modo oscuro), 9 (animaciones al hacer scroll), 10 (menú con sección activa), 11 (recordar idioma), 12 (íconos de skills), 14 (SEO: metadatos, Open Graph, sitemap, robots, JSON-LD), 16 (Lighthouse), 15 (Vercel Analytics en el código; Johan debe activarlo en el panel de Vercel). Siguen:
-6 trayectoria (solo falta H&H cuando lo autorice), 7 CV (hecho: `public/Hoja_vida_johan_triana.pdf` y `public/CV_Johan_Triana_EN.pdf`; el botón abre el de su idioma vía `hero.resumeHref`), 13 formulario de contacto, y al final 1 y 3 (capturas, demos).
+6 trayectoria (hecho, H&H incluido), 7 CV (hecho: `public/Hoja_vida_johan_triana.pdf` y `public/CV_Johan_Triana_EN.pdf`; el botón abre el de su idioma vía `hero.resumeHref`), 13 formulario de contacto, y al final 1 y 3 (capturas, demos).
 
 ## Diseño visual (rediseño en curso)
 
@@ -88,15 +91,17 @@ están desactivados en móvil a propósito. Medir en producción con PageSpeed I
 
 - Los números de logros salen de los repos locales (solo lectura): `Documents/respuestosRafael`, `Documents/FrutasProyecto`,
   `Documents/CUPIDO`; Perfiles es el repo público `omboarding`. No inventar cifras.
-- **No abrir `C:\Users\ACER\Documents\H&H`** hasta que Johan confirme que tiene autorización. Es un proyecto grande en el que
-  aprendió caché con Redis, JWT, rate limiting, etc.; se agregará como proyecto cuando lo autorice.
+- H&H (`C:\Users\ACER\Documents\H&H`, repos `BackendH-H` y `FrontendH-H`): Johan confirmó la autorización el 24/12/2026. Código privado.
+- Sistema nutricional: `C:\Users\ACER\Documents\nutrisistema\proyecto_nutricional` (repo de un compañero, Javierherrera14).
 
 ## Pendientes conocidos
 
 **Para cerrar el proyecto (Johan los dejó en pausa a propósito):**
 - 13 Formulario de contacto con **Resend** (ya lo conoce y le gusta): ruta de API en Next.js + API key en Vercel.
-- 1 Capturas/GIFs de cada proyecto y 3 demos (requiere correr sus proyectos).
-- Agregar H&H cuando tenga autorización.
+- 1 Capturas/GIFs de cada proyecto y 3 demos (requiere correr sus proyectos). H&H no se modifica: solo correrlo y tomar capturas.
+- Sistema nutricional: Johan lo subirá a un repo privado suyo ("Código privado", se comparte bajo solicitud). Luego se mejora
+  proyecto por proyecto: seguridad (login sin JWT y contraseña en texto plano, contraseña de BD en `alembic.ini`),
+  UI/UX, dependencias faltantes en `requirements.txt` y README. Al terminar, actualizar sus logros en el portafolio.
 
 - Trayectoria y proyectos muestran solo años: Sácama 2021; SIIES (Gobernación) 2026; freelance R-24 2025–2026; resto 2025.
 - R-24 Repuestos y H&H fueron freelance sin contrato; Frutas Rafael y Perfiles son personales; CUPIDO universitario.
