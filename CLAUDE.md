@@ -54,7 +54,7 @@ no volver a mencionar prácticas ni "estudiante".
 - Pedir confirmación antes de cualquier acción hacia fuera (push, merge, PR).
 - No atribuirle trabajo que no hizo: en R-24 Repuestos hizo gran parte del desarrollo general (conexiones, arreglo de funciones rotas, mejoras y funciones nuevas), pero la integración del asistente de IA con Qdrant la hizo otro integrante;
   CUPIDO fue un proyecto universitario con muchos integrantes y él solo hizo las notificaciones (patrón Observer);
-  Frutas Rafael y la Plataforma de Perfiles (filtro ATS de hojas de vida) los hizo completos él solo;
+  FruitCommerce y la Plataforma de Perfiles (filtro ATS de hojas de vida) los hizo completos él solo;
   H&H (freelance, con otro desarrollador, sergio-isidro): Johan hizo el 79 % de los commits (notificaciones con WebSockets y Redis pub/sub,
   paquetería con varias paradas, panel de restaurantes, admin de usuarios); la base de auth, permisos multirrol, rate limiting y Supabase son del otro;
   Sistema de Gestión Nutricional (universitario, equipo de 3 sin roles fijos): Johan desarrolló, revisó/corrigió código y propuso mejoras (JWT, conexiones).
@@ -94,6 +94,50 @@ están desactivados en móvil a propósito. Medir en producción con PageSpeed I
 - H&H (`C:\Users\ACER\Documents\H&H`, repos `BackendH-H` y `FrontendH-H`): Johan confirmó la autorización el 24/12/2026. Código privado.
 - Sistema nutricional: `C:\Users\ACER\Documents\nutrisistema\proyecto_nutricional` (repo de un compañero, Javierherrera14).
 
+## Tarea en curso: entrar con Google en FruitCommerce (planeado el 24/12/2026)
+
+**Estado (25/12/2026):** pasos 3, 4 y 5 hechos en código (migración `c3d4e5f6a7b8` aplicada en la base local, `tests/test_login_google.py`
+con 14 pruebas, botón en `components/tienda/EntrarConGoogle.tsx`). Si el correo ya tenía contraseña, se pide una vez para enlazar.
+Las cookies ya dependen de `ENVIRONMENT`. **Falta:** paso 1 (Johan crea el Client ID), ponerlo en los dos `.env` y probar en el navegador
+con Google real, incluido un pedido completo. El checkout pide dirección, pero no teléfono.
+
+**Orden acordado con Johan:** 1) login con Google, 2) después, capturas y GIFs de los proyectos.
+Johan no ha usado OAuth: guiarlo punto por punto, como se hizo con Supabase.
+Código en `Documents/FrutasProyecto/` (`frutas-rafael-backend-final` en FastAPI y `frutas-rafael-frontend-final` en React + Vite).
+Esa carpeta no es un repo de git: tener cuidado al editar, no hay historial para deshacer.
+
+**Ya hecho en Frutas:** fotos de productos en Supabase Storage (bucket `fruitcommerce`), validadas por contenido, convertidas a WebP
+y con limpieza de huérfanas. Johan lo probó y funciona.
+
+**Alcance (confirmado por Johan el 24/12/2026):** solo los **clientes de la tienda** (`/tienda/login` y `/tienda/registro`), con dos opciones:
+crear la cuenta normal con el formulario (se mantiene como está) o entrar con Google.
+Los **empleados no**: el panel (`/login`, tabla `usuarios` con roles) sigue solo con correo y contraseña, sin botón de Google.
+
+**Cómo funcionará** (OAuth 2.0 + OpenID Connect, con Google Identity Services):
+botón de Google → Google entrega un *ID token* → el frontend lo envía al backend → el backend lo verifica →
+busca o crea el cliente → pone la misma cookie JWT que usa hoy el login. No se usa Supabase Auth, para no tener dos sistemas de sesión.
+
+1. **Google Cloud Console (Johan, con guía):** crear proyecto, pantalla de consentimiento (externa, solo `openid`, `email`, `profile`),
+   agregar su correo como usuario de prueba y crear un ID de cliente OAuth tipo "Aplicación web". Orígenes autorizados: `http://localhost`
+   y `http://localhost:<puerto>` del frontend (ver `PORT` en su `.env`). El Client ID es público; este flujo no necesita el *client secret*.
+2. **Variables:** `GOOGLE_CLIENT_ID` en el backend y `VITE_GOOGLE_CLIENT_ID` en el frontend (también en los `.env.example`).
+3. **Base de datos:** migración de Alembic (la última es `b0c2bd209674`; confirmar con `alembic heads`) que agregue `google_sub`
+   a `clientes`, único y opcional. Es el identificador fijo de Google; el correo puede cambiar. `hashed_password` ya permite nulos.
+4. **Backend:** `POST /tienda/clientes/google` en `app/modules/tienda/`. Verificar con la librería `google-auth` la firma, `aud`, `iss`,
+   `exp` y `email_verified`. Buscar primero por `google_sub`, luego por correo; si no existe, crear con `origen=online`. Rechazar si `activo` es falso.
+   Reutilizar la lógica de cookie del login actual.
+5. **Frontend:** botón en `ClienteLogin.tsx` y `ClienteRegistro.tsx`, función en `tienda.api.ts` y `loginConGoogle` en `ClienteAuthContext.tsx`.
+   Conservar la redirección actual después de entrar (por ejemplo, volver al checkout).
+6. **Pruebas:** cliente nuevo, cliente que ya existía con contraseña, cliente inactivo, token falso, vencido o de otra app, cerrar sesión, y pedido completo.
+
+**Cuidados:**
+- `clientes.email` **no es único** y puede ser nulo: puede haber correos repetidos (clientes creados desde el panel). Revisar duplicados antes
+  y decidir qué hacer si hay más de uno; no enlazar a uno al azar.
+- El registro actual no verifica el correo. Al enlazar Google a una cuenta que ya tenía contraseña, no hacerlo en silencio: alguien pudo
+  registrarse antes con un correo ajeno. Opciones: pedir la contraseña una vez para enlazar, o anular la contraseña vieja.
+- Google no entrega teléfono ni dirección: revisar que el checkout los pida si faltan.
+- Las cookies tienen `secure=False` fijo: hacerlo depender de `ENVIRONMENT` antes de publicar la demo con HTTPS.
+
 ## Pendientes conocidos
 
 **Para cerrar el proyecto (Johan los dejó en pausa a propósito):**
@@ -104,7 +148,8 @@ están desactivados en móvil a propósito. Medir en producción con PageSpeed I
   UI/UX, dependencias faltantes en `requirements.txt` y README. Al terminar, actualizar sus logros en el portafolio.
 
 - Trayectoria y proyectos muestran solo años: Sácama 2021; SIIES (Gobernación) 2026; freelance R-24 2025–2026; resto 2025.
-- R-24 Repuestos y H&H fueron freelance sin contrato; Frutas Rafael y Perfiles son personales; CUPIDO universitario.
+- R-24 Repuestos y H&H fueron freelance sin contrato; FruitCommerce y Perfiles son personales; CUPIDO universitario.
 - Gobernación de Casanare, SIIES (Sistema Integrado Inteligente de Emergencias y Seguridad): práctica profesional en seguridad de la información (ISO/IEC 27001:2022, niveles de acceso).
-- Capturas de los proyectos en `public/projects/` y URLs de demo si existen.
-- Los repos de R-24 Repuestos y Frutas Rafael son privados (se muestra "Código privado").
+- Capturas de los proyectos en `public/projects/<id del proyecto>/` (una carpeta por proyecto) y URLs de demo si existen.
+  FruitCommerce ya las tiene (26/12/2026); se registran en `screenshots` y `walkthrough` de `case-studies.ts`.
+- Los repos de R-24 Repuestos y FruitCommerce son privados (se muestra "Código privado").

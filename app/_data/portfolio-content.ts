@@ -167,8 +167,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'frutas-rafael',
-    title: { es: 'Frutas Rafael', en: 'Frutas Rafael' },
+    id: 'fruitcommerce',
+    title: { es: 'FruitCommerce', en: 'FruitCommerce' },
     kind: { es: 'Proyecto personal', en: 'Personal project' },
     year: '2025',
     subtitle: {
@@ -187,18 +187,23 @@ export const projects: Project[] = [
     cover: {
       tone: 'amber',
       motif: 'dashboard',
-      metric: { value: '75', label: { es: 'endpoints · hecho 100 % por mí', en: 'endpoints · built 100% by me' } },
+      metric: { value: '78', label: { es: 'endpoints · hecho 100 % por mí', en: 'endpoints · built 100% by me' } },
     },
     highlights: [
       {
-        es: 'API de 75 endpoints con FastAPI y 17 tablas en PostgreSQL con 9 migraciones de Alembic.',
-        en: '75-endpoint FastAPI API and 17 PostgreSQL tables with 9 Alembic migrations.',
+        es: 'API de 78 endpoints con FastAPI y 17 tablas en PostgreSQL con 12 migraciones de Alembic.',
+        en: '78-endpoint FastAPI API and 17 PostgreSQL tables with 12 Alembic migrations.',
       },
       {
         es: '37 páginas en React + TypeScript que cubren 8 módulos del negocio.',
         en: '37 React + TypeScript pages covering 8 business modules.',
       },
+      {
+        es: 'Inicio de sesión con Google para los clientes y 38 pruebas automáticas del backend.',
+        en: 'Google sign-in for customers and 38 automated backend tests.',
+      },
     ],
+    image: '/projects/fruitcommerce/tienda.webp',
     privateCode: true,
   },
   {
@@ -420,6 +425,9 @@ export const content = {
       decisions: 'Decisiones técnicas',
       learnings: 'Lo que aprendí',
       screenshots: 'Capturas',
+      demo: 'Demostración',
+      enlarge: 'Ampliar',
+      close: 'Cerrar',
     },
     skills: {
       title: 'Stack técnico',
@@ -562,6 +570,9 @@ export const content = {
       decisions: 'Technical decisions',
       learnings: 'What I learned',
       screenshots: 'Screenshots',
+      demo: 'Demo',
+      enlarge: 'Enlarge',
+      close: 'Close',
     },
     skills: {
       title: 'Technical stack',
