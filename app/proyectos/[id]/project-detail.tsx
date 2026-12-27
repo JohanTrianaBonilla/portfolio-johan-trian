@@ -9,6 +9,7 @@ import { LanguageToggle, PendingText, buttonClass } from '../../_components/port
 import { revealDelay, ScrollReveal } from '../../_components/scroll-reveal';
 import { ThemeToggle } from '../../_components/theme-toggle';
 import { ScreenshotGallery } from './screenshot-gallery';
+import { WalkthroughPlayer } from './walkthrough-player';
 
 const kickerClass = 'text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent)]';
 const panelClass =
@@ -84,24 +85,12 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
         {study.walkthrough && (
           <section data-reveal className={panelClass}>
             <p className={kickerClass}>{t.caseStudy.demo}</p>
-            <figure className="mt-5">
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcSet={study.walkthrough.still} />
-                {/* <img> normal: next/image no optimiza animaciones y aquí se necesita <picture>. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={study.walkthrough.src}
-                  alt={study.walkthrough.caption[language]}
-                  width={study.walkthrough.width}
-                  height={study.walkthrough.height}
-                  loading="lazy"
-                  className="h-auto w-full rounded-[1.25rem] border border-[var(--line-soft)]"
-                />
-              </picture>
-              <figcaption className="mt-3 text-sm text-[var(--text-soft)]">
-                {study.walkthrough.caption[language]}
-              </figcaption>
-            </figure>
+            <WalkthroughPlayer
+              walkthrough={study.walkthrough}
+              title={title}
+              language={language}
+              labels={t.caseStudy}
+            />
           </section>
         )}
         {study.screenshots && study.screenshots.length > 0 && (
@@ -109,8 +98,9 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
             <p className={kickerClass}>{t.caseStudy.screenshots}</p>
             <ScreenshotGallery
               screenshots={study.screenshots}
+              title={title}
               language={language}
-              labels={{ enlarge: t.caseStudy.enlarge, close: t.caseStudy.close }}
+              labels={t.caseStudy}
             />
           </section>
         )}
