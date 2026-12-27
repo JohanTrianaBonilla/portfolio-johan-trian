@@ -79,6 +79,7 @@ export const projects: Project[] = [
         en: '29 React pages with role-based access (admin and advisor).',
       },
     ],
+    image: '/projects/r-24-repuestos/inicio.webp',
     privateCode: true,
   },
   {

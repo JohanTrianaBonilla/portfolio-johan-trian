@@ -552,13 +552,25 @@ function ProjectCard({
         }`}
       >
         {project.image ? (
-          <Image
-            src={project.image}
-            alt={title}
-            fill
-            sizes={featured ? '(min-width: 1024px) 560px, 100vw' : '(min-width: 1024px) 400px, 100vw'}
-            className="object-cover"
-          />
+          // La destacada es una columna alta en escritorio: la captura va completa sobre el degradado, sin recortarla.
+          <div
+            data-tone={project.cover.tone}
+            className={`absolute inset-0 ${featured ? 'project-cover flex items-center lg:p-7' : ''}`}
+          >
+            <div
+              className={`relative h-full w-full ${
+                featured ? 'lg:aspect-[15/8] lg:h-auto lg:overflow-hidden lg:rounded-xl lg:shadow-[0_20px_40px_rgba(0,0,0,0.35)]' : ''
+              }`}
+            >
+              <Image
+                src={project.image}
+                alt={title}
+                fill
+                sizes={featured ? '(min-width: 1024px) 560px, 100vw' : '(min-width: 1024px) 400px, 100vw'}
+                className="object-cover"
+              />
+            </div>
+          </div>
         ) : (
           <ProjectCover project={project} language={language} large={featured} />
         )}
