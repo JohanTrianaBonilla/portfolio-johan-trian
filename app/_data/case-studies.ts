@@ -10,6 +10,7 @@ type Localized = Record<Language, string>;
  *   `note` es opcional (p. ej. para aclarar que una parte la hizo otra persona).
  * - walkthrough: animación del proyecto en uso (`src`) y su imagen fija (`still`) para quien pidió reducir movimiento.
  * - screenshots: imágenes en /public/projects/<id>/, con su descripción. Si está vacío, se muestra un espacio reservado.
+ *   Con `group` se separan en pestañas (las del mismo grupo van seguidas; la primera es la portada del carrusel).
  */
 export type CaseStudy = {
   context: Localized;
@@ -18,7 +19,7 @@ export type CaseStudy = {
   decisions: { title: Localized; text: Localized }[];
   learnings: Localized[];
   walkthrough?: { src: string; still: string; width: number; height: number; caption: Localized };
-  screenshots?: { src: string; width: number; height: number; caption: Localized }[];
+  screenshots?: { src: string; width: number; height: number; caption: Localized; group?: Localized }[];
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
@@ -252,40 +253,46 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
     screenshots: [
       {
-        src: '/projects/fruitcommerce/dashboard.webp',
-        width: 1312,
-        height: 630,
-        caption: { es: 'Panel con ventas, pedidos y lo que falta por cobrar', en: 'Dashboard with sales, orders, and outstanding payments' },
-      },
-      {
-        src: '/projects/fruitcommerce/pedidos.webp',
-        width: 1310,
-        height: 634,
-        caption: { es: 'Pedidos en línea con su estado y su pago', en: 'Online orders with their status and payment' },
-      },
-      {
-        src: '/projects/fruitcommerce/producto-nuevo.webp',
-        width: 1310,
-        height: 634,
-        caption: { es: 'Un producto con varias formas de venta', en: 'A product sold in several units' },
-      },
-      {
         src: '/projects/fruitcommerce/tienda.webp',
         width: 1295,
         height: 697,
         caption: { es: 'Inicio de la tienda con las ofertas', en: 'Store home page with current offers' },
+        group: { es: 'Tienda', en: 'Store' },
       },
       {
         src: '/projects/fruitcommerce/producto.webp',
         width: 1269,
         height: 595,
         caption: { es: 'Detalle del producto con precio por unidad', en: 'Product page with price per unit' },
+        group: { es: 'Tienda', en: 'Store' },
       },
       {
         src: '/projects/fruitcommerce/login.webp',
         width: 1269,
         height: 596,
         caption: { es: 'Inicio de sesión con Google o con correo', en: 'Sign-in with Google or email' },
+        group: { es: 'Tienda', en: 'Store' },
+      },
+      {
+        src: '/projects/fruitcommerce/dashboard.webp',
+        width: 1312,
+        height: 630,
+        caption: { es: 'Panel con ventas, pedidos y lo que falta por cobrar', en: 'Dashboard with sales, orders, and outstanding payments' },
+        group: { es: 'Panel', en: 'Admin panel' },
+      },
+      {
+        src: '/projects/fruitcommerce/pedidos.webp',
+        width: 1310,
+        height: 634,
+        caption: { es: 'Pedidos en línea con su estado y su pago', en: 'Online orders with their status and payment' },
+        group: { es: 'Panel', en: 'Admin panel' },
+      },
+      {
+        src: '/projects/fruitcommerce/producto-nuevo.webp',
+        width: 1310,
+        height: 634,
+        caption: { es: 'Un producto con varias formas de venta', en: 'A product sold in several units' },
+        group: { es: 'Panel', en: 'Admin panel' },
       },
     ],
   },
