@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { caseStudies } from '../../_data/case-studies';
@@ -9,6 +8,7 @@ import { useLanguage } from '../../_components/language-context';
 import { LanguageToggle, PendingText, buttonClass } from '../../_components/portfolio-sections';
 import { revealDelay, ScrollReveal } from '../../_components/scroll-reveal';
 import { ThemeToggle } from '../../_components/theme-toggle';
+import { ScreenshotGallery } from './screenshot-gallery';
 
 const kickerClass = 'text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent)]';
 const panelClass =
@@ -79,6 +79,41 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
             )}
           </div>
         </section>
+
+        {/* Demostración y capturas: van arriba para que se vean sin bajar */}
+        {study.walkthrough && (
+          <section data-reveal className={panelClass}>
+            <p className={kickerClass}>{t.caseStudy.demo}</p>
+            <figure className="mt-5">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcSet={study.walkthrough.still} />
+                {/* <img> normal: next/image no optimiza animaciones y aquí se necesita <picture>. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={study.walkthrough.src}
+                  alt={study.walkthrough.caption[language]}
+                  width={study.walkthrough.width}
+                  height={study.walkthrough.height}
+                  loading="lazy"
+                  className="h-auto w-full rounded-[1.25rem] border border-[var(--line-soft)]"
+                />
+              </picture>
+              <figcaption className="mt-3 text-sm text-[var(--text-soft)]">
+                {study.walkthrough.caption[language]}
+              </figcaption>
+            </figure>
+          </section>
+        )}
+        {study.screenshots && study.screenshots.length > 0 && (
+          <section data-reveal className={panelClass}>
+            <p className={kickerClass}>{t.caseStudy.screenshots}</p>
+            <ScreenshotGallery
+              screenshots={study.screenshots}
+              language={language}
+              labels={{ enlarge: t.caseStudy.enlarge, close: t.caseStudy.close }}
+            />
+          </section>
+        )}
 
         {/* Contexto y rol */}
         <section data-reveal className={panelClass}>
@@ -174,26 +209,15 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
           </ul>
         </section>
 
-        {/* Capturas (se llenan al final) */}
-        <section data-reveal className={panelClass}>
-          <p className={kickerClass}>{t.caseStudy.screenshots}</p>
-          {study.screenshots && study.screenshots.length > 0 ? (
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              {study.screenshots.map((src) => (
-                <div
-                  key={src}
-                  className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] border border-[var(--line-soft)]"
-                >
-                  <Image src={src} alt={title} fill sizes="(min-width: 768px) 480px, 100vw" className="object-cover" />
-                </div>
-              ))}
-            </div>
-          ) : (
+        {/* Sin capturas todavía: espacio reservado */}
+        {!study.screenshots?.length && (
+          <section data-reveal className={panelClass}>
+            <p className={kickerClass}>{t.caseStudy.screenshots}</p>
             <div className="mt-5 flex aspect-[16/6] items-center justify-center rounded-[1.25rem] border border-dashed border-[var(--line-strong)] text-xs uppercase tracking-[0.28em] text-[var(--text-soft)]">
               {t.projects.imagePlaceholder}
             </div>
-          )}
-        </section>
+          </section>
+        )}
       </div>
     </main>
   );

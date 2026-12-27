@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  // El proyecto se llamaba "Frutas Rafael": los enlaces ya compartidos siguen funcionando.
+  async redirects() {
+    return [{ source: '/proyectos/frutas-rafael', destination: '/proyectos/fruitcommerce', permanent: true }];
+  },
 };
 
 export default nextConfig;
