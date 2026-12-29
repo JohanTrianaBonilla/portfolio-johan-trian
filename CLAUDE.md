@@ -57,7 +57,8 @@ no volver a mencionar prácticas ni "estudiante".
   FruitCommerce y la Plataforma de Perfiles (filtro ATS de hojas de vida) los hizo completos él solo;
   H&H (freelance, con otro desarrollador, sergio-isidro): Johan hizo el 79 % de los commits (notificaciones con WebSockets y Redis pub/sub,
   paquetería con varias paradas, panel de restaurantes, admin de usuarios); la base de auth, permisos multirrol, rate limiting y Supabase son del otro;
-  Sistema de Gestión Nutricional (universitario, equipo de 3 sin roles fijos): Johan desarrolló, revisó/corrigió código y propuso mejoras (JWT, conexiones).
+  Sistema de Gestión Nutricional (universitario, equipo de 3 sin roles fijos): Johan desarrolló, revisó/corrigió código y propuso mejoras (JWT, conexiones);
+  la versión ampliada de diciembre de 2026 (interfaz, seguridad, agenda, alertas, seguimiento, historial) la continuó él en su propio repo.
 
 ## Plan de mejoras (ir una por una; capturas, GIFs y demos al final)
 
@@ -92,7 +93,8 @@ están desactivados en móvil a propósito. Medir en producción con PageSpeed I
 - Los números de logros salen de los repos locales (solo lectura): `Documents/respuestosRafael`, `Documents/FrutasProyecto`,
   `Documents/CUPIDO`; Perfiles es el repo público `omboarding`. No inventar cifras.
 - H&H (`C:\Users\ACER\Documents\H&H`, repos `BackendH-H` y `FrontendH-H`): Johan confirmó la autorización el 24/12/2026. Código privado.
-- Sistema nutricional: `C:\Users\ACER\Documents\nutrisistema\proyecto_nutricional` (repo de un compañero, Javierherrera14).
+- Sistema nutricional: `C:\Users\ACER\Documents\nutrisistema\proyecto_nutricional` (repo privado de Johan; el original era de un compañero).
+  Cifras contadas en el código el 29/12/2026: 142 endpoints, 28 tablas, 15 migraciones, 31 páginas.
 
 ## Tarea en curso: entrar con Google en FruitCommerce (planeado el 24/12/2026)
 
@@ -143,13 +145,11 @@ busca o crea el cliente → pone la misma cookie JWT que usa hoy el login. No se
 **Para cerrar el proyecto (Johan los dejó en pausa a propósito):**
 - 13 Formulario de contacto con **Resend** (ya lo conoce y le gusta): ruta de API en Next.js + API key en Vercel.
 - 1 Capturas/GIFs de cada proyecto y 3 demos (requiere correr sus proyectos). H&H no se modifica: solo correrlo y tomar capturas.
-- Sistema nutricional: Johan lo subirá a un repo privado suyo ("Código privado", se comparte bajo solicitud). Luego se mejora
-  proyecto por proyecto: seguridad (login sin JWT y contraseña en texto plano, contraseña de BD en `alembic.ini`),
-  UI/UX, dependencias faltantes en `requirements.txt` y README. Al terminar, actualizar sus logros en el portafolio.
+- Sistema nutricional: mejorado y con los textos, las cifras y las capturas del portafolio al día (29/12/2026).
 
-- Trayectoria y proyectos muestran solo años: Sácama 2021; SIIES (Gobernación) 2026; freelance R-24 2025–2026; resto 2025.
+- Trayectoria y proyectos muestran solo años: Sácama 2021; SIIES (Gobernación) 2026; freelance R-24 2025–2026; Sistema nutricional 2025–2026; resto 2025.
 - R-24 Repuestos y H&H fueron freelance sin contrato; FruitCommerce y Perfiles son personales; CUPIDO universitario.
 - Gobernación de Casanare, SIIES (Sistema Integrado Inteligente de Emergencias y Seguridad): práctica profesional en seguridad de la información (ISO/IEC 27001:2022, niveles de acceso).
 - Capturas de los proyectos en `public/projects/<id del proyecto>/` (una carpeta por proyecto) y URLs de demo si existen.
-  FruitCommerce (26/12/2026) y R-24 Repuestos (27/12/2026, con datos ficticios) ya las tienen; se registran en `screenshots` y `walkthrough` de `case-studies.ts`.
+  FruitCommerce (26/12/2026), R-24 Repuestos (27/12/2026, con datos ficticios) y Sistema nutricional (29/12/2026, con datos ficticios) ya las tienen; se registran en `screenshots` y `walkthrough` de `case-studies.ts`.
 - Los repos de R-24 Repuestos y FruitCommerce son privados (se muestra "Código privado").

@@ -520,52 +520,161 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   'sistema-nutricional': {
     context: {
-      es: 'Proyecto universitario hecho por un equipo de 3 personas. El sistema guarda la historia clínica nutricional de cada paciente y usa esos datos para que un flujo de agentes de IA proponga un plan de alimentación.',
-      en: 'University project built by a 3-person team. The system stores each patient’s nutrition record and uses that data so a flow of AI agents can propose a meal plan.',
+      es: 'Nutrisistema es una plataforma para nutricionistas. Nació como proyecto universitario de un equipo de 3 personas, centrado en la historia clínica y en los planes con IA, y creció hasta cubrir toda la consulta: agenda, alertas, seguimiento, planes y cuentas. Cada nutricionista ve solo a sus pacientes, y el administrador gestiona las cuentas sin acceder a los datos clínicos.',
+      en: 'Nutrisistema is a platform for nutritionists. It began as a 3-person university project focused on medical records and AI plans, and grew to cover the whole practice: scheduling, alerts, progress tracking, plans, and accounts. Each nutritionist sees only their own patients, and the administrator manages accounts without access to clinical data.',
     },
     architecture: [
       {
         name: 'React · Bootstrap',
-        detail: { es: '16 páginas · exportación a PDF', en: '16 pages · PDF export' },
+        detail: { es: '31 páginas · modo oscuro', en: '31 pages · dark mode' },
       },
       {
         name: 'FastAPI',
-        detail: { es: '91 endpoints', en: '91 endpoints' },
+        detail: { es: '142 endpoints · JWT · Google', en: '142 endpoints · JWT · Google' },
       },
       {
         name: 'PostgreSQL',
-        detail: { es: '19 tablas', en: '19 tables' },
+        detail: { es: '28 tablas · 15 migraciones', en: '28 tables · 15 migrations' },
       },
       {
         name: 'LangChain · Gemini',
-        detail: { es: 'Generar → evaluar → corregir', en: 'Generate → evaluate → correct' },
+        detail: { es: 'Crear → evaluar → corregir', en: 'Create → evaluate → correct' },
       },
     ],
     components: [
-      { es: 'Registro de pacientes y usuarios', en: 'Patient and user registration' },
-      { es: 'Antecedentes y examen físico', en: 'Medical history and physical exam' },
-      { es: 'Exámenes bioquímicos', en: 'Lab tests' },
-      { es: 'Recordatorio de 24 horas y frecuencia de consumo', en: '24-hour recall and food frequency' },
-      { es: 'Tamizaje MUST', en: 'MUST screening' },
-      { es: 'Plan de alimentación generado con IA', en: 'AI-generated meal plan' },
+      { es: 'Pacientes e historia clínica por secciones', en: 'Patients and sectioned medical records' },
+      { es: 'Seguimiento de peso, cintura e IMC con gráficas', en: 'Weight, waist, and BMI tracking with charts' },
+      { es: 'Notas de consulta con acuerdos y metas', en: 'Consultation notes with agreements and goals' },
+      { es: 'Planes con IA, editor, PDF e historial', en: 'AI plans, editor, PDF, and history' },
+      { es: 'Lista de mercado a partir del plan', en: 'Shopping list built from the plan' },
+      { es: 'Agenda con aviso de cruces y recordatorios por correo', en: 'Calendar with clash warnings and email reminders' },
+      { es: 'Alertas de exámenes, controles e historias', en: 'Alerts for lab tests, checkups, and records' },
+      { es: 'Cuentas, aprobación y registro de actividad', en: 'Accounts, approval, and activity log' },
     ],
     decisions: [
       {
         title: { es: 'Varios agentes en lugar de un solo prompt', en: 'Several agents instead of one prompt' },
         text: {
-          es: 'Cada agente tiene una tarea: resumir los datos clínicos, elegir alimentos según el objetivo, usar la lista de intercambios, generar el plan y evaluarlo. Si la evaluación no lo aprueba, se reintenta y luego un agente corrector lo ajusta.',
-          en: 'Each agent has one task: summarize clinical data, pick foods for the goal, use the exchange list, generate the plan, and evaluate it. If the evaluation rejects it, it retries, and then a corrector agent adjusts it.',
+          es: 'Cada agente tiene una tarea: analizar la historia clínica, crear el plan de 7 días, evaluarlo y corregirlo. Se corrige dos veces como máximo, para no alargar la espera.',
+          en: 'Each agent has one task: analyze the medical record, create the 7-day plan, evaluate it, and correct it. It is corrected at most twice, to keep the wait short.',
+        },
+      },
+      {
+        title: { es: 'La IA propone y el nutricionista decide', en: 'AI proposes, the nutritionist decides' },
+        text: {
+          es: 'El plan se guarda como borrador y el profesional lo edita antes de entregarlo. El texto original de la IA se conserva junto a la versión editada.',
+          en: 'The plan is saved as a draft and the professional edits it before delivering it. The original AI text is kept alongside the edited version.',
+        },
+      },
+      {
+        title: { es: 'Sin datos de identidad para la IA', en: 'No identity data sent to the AI' },
+        text: {
+          es: 'A Gemini no se le envían el nombre, la cédula, la fecha de nacimiento ni el contacto de la ficha: solo la edad, el sexo y la historia clínica.',
+          en: 'The name, ID number, date of birth, and contact details in the patient record are not sent to Gemini: only age, sex, and the medical record.',
+        },
+      },
+      {
+        title: { es: 'Acceso protegido por capas', en: 'Layered access protection' },
+        text: {
+          es: 'La sesión va en una cookie HttpOnly y se puede anular en el servidor. La verificación en dos pasos es obligatoria para el administrador, y los permisos se consultan en cada petición.',
+          en: 'The session lives in an HttpOnly cookie and can be revoked on the server. Two-step verification is mandatory for the administrator, and permissions are checked on every request.',
         },
       },
     ],
     learnings: [
       {
-        es: 'Orquestar varios agentes de LLM con LangChain.',
-        en: 'Orchestrating several LLM agents with LangChain.',
+        es: 'Orquestar varios agentes de LLM con LangChain y mostrar su avance al usuario.',
+        en: 'Orchestrating several LLM agents with LangChain and showing their progress to the user.',
       },
       {
-        es: 'Revisar código en equipo y proponer mejoras de arquitectura y seguridad.',
-        en: 'Reviewing code as a team and proposing architecture and security improvements.',
+        es: 'Proteger datos de salud: sesiones, verificación en dos pasos y permisos por rol.',
+        en: 'Protecting health data: sessions, two-step verification, and role-based permissions.',
+      },
+      {
+        es: 'Retomar un proyecto hecho en equipo y mejorarlo sin rehacerlo desde cero.',
+        en: 'Picking up a team project and improving it without starting over.',
+      },
+    ],
+    walkthrough: {
+      src: '/projects/sistema-nutricional/plan.webp',
+      still: '/projects/sistema-nutricional/plan-fija.webp',
+      width: 900,
+      height: 398,
+      caption: {
+        es: 'Del paciente al plan: elegir el objetivo, ver el avance de los agentes de IA, revisar el plan y guardar la lista de mercado.',
+        en: 'From patient to plan: choosing a goal, following the AI agents’ progress, reviewing the plan, and saving the shopping list.',
+      },
+    },
+    screenshots: [
+      {
+        src: '/projects/sistema-nutricional/inicio.webp',
+        width: 1350,
+        height: 590,
+        caption: { es: 'Inicio con lo que hay por atender y los pacientes por IMC', en: 'Home page with pending items and patients by BMI' },
+        group: { es: 'Consulta', en: 'Consultation' },
+      },
+      {
+        src: '/projects/sistema-nutricional/pacientes.webp',
+        width: 1350,
+        height: 598,
+        caption: { es: 'Pacientes con su IMC y su riesgo por cintura', en: 'Patients with their BMI and waist risk' },
+        group: { es: 'Consulta', en: 'Consultation' },
+      },
+      {
+        src: '/projects/sistema-nutricional/ficha.webp',
+        width: 1350,
+        height: 598,
+        caption: { es: 'Ficha del paciente con sus medidas y su historia clínica', en: 'Patient record with measurements and medical history' },
+        group: { es: 'Consulta', en: 'Consultation' },
+      },
+      {
+        src: '/projects/sistema-nutricional/plan-semanal.webp',
+        width: 1350,
+        height: 597,
+        caption: { es: 'Plan de alimentación generado con IA', en: 'AI-generated meal plan' },
+        group: { es: 'Consulta', en: 'Consultation' },
+      },
+      {
+        src: '/projects/sistema-nutricional/seguimiento.webp',
+        width: 1350,
+        height: 597,
+        caption: { es: 'Evolución del peso, la cintura y el IMC', en: 'Weight, waist, and BMI over time' },
+        group: { es: 'Consulta', en: 'Consultation' },
+      },
+      {
+        src: '/projects/sistema-nutricional/agenda.webp',
+        width: 1350,
+        height: 599,
+        caption: { es: 'Agenda del mes con las citas del día', en: 'Monthly calendar with the day’s appointments' },
+        group: { es: 'Consulta', en: 'Consultation' },
+      },
+      {
+        src: '/projects/sistema-nutricional/alertas.webp',
+        width: 1350,
+        height: 599,
+        caption: { es: 'Alertas ordenadas por urgencia', en: 'Alerts sorted by urgency' },
+        group: { es: 'Consulta', en: 'Consultation' },
+      },
+      {
+        src: '/projects/sistema-nutricional/login.webp',
+        width: 1364,
+        height: 594,
+        caption: { es: 'Inicio de sesión con Google o con correo', en: 'Sign-in with Google or email' },
+        group: { es: 'Cuentas y seguridad', en: 'Accounts & security' },
+      },
+      {
+        src: '/projects/sistema-nutricional/dos-pasos.webp',
+        width: 1296,
+        height: 574,
+        caption: { es: 'Verificación en dos pasos', en: 'Two-step verification' },
+        group: { es: 'Cuentas y seguridad', en: 'Accounts & security' },
+      },
+      {
+        src: '/projects/sistema-nutricional/actividad.webp',
+        width: 1296,
+        height: 574,
+        caption: { es: 'Registro de actividad para el administrador', en: 'Activity log for the administrator' },
+        group: { es: 'Cuentas y seguridad', en: 'Accounts & security' },
       },
     ],
   },
