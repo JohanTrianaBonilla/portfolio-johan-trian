@@ -45,7 +45,6 @@ export function WalkthroughPlayer({
         <picture>
           {choice === null && <source media={reducedMotionQuery} srcSet={walkthrough.still} />}
           {/* <img> normal: next/image no optimiza animaciones y aquí se necesita <picture>. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={choice === false ? walkthrough.still : walkthrough.src}
             alt={walkthrough.caption[language]}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -12,19 +12,25 @@ export const THEME_STORAGE_KEY = 'portfolio-theme';
  */
 export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();`;
 
+/** Avisa cuando cambia <html data-theme>, que es donde vive el tema. */
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  return () => observer.disconnect();
+}
+
+function readTheme(): Theme {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
 export function ThemeToggle({ labels }: { labels: { toDark: string; toLight: string } }) {
   // null hasta montar: el servidor no sabe qué tema eligió el usuario.
-  const [theme, setTheme] = useState<Theme | null>(null);
-
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-  }, []);
+  const theme = useSyncExternalStore<Theme | null>(subscribe, readTheme, () => null);
 
   const toggle = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     window.localStorage.setItem(THEME_STORAGE_KEY, next);
-    setTheme(next);
   };
 
   const label = theme === 'dark' ? labels.toLight : labels.toDark;

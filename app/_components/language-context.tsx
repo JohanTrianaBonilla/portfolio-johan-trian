@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useSyncExternalStore } from 'react';
 
 import type { Language } from '../_data/portfolio-content';
 
@@ -13,31 +13,38 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+const listeners = new Set<() => void>();
+
+function subscribe(onChange: () => void) {
+  listeners.add(onChange);
+  return () => {
+    listeners.delete(onChange);
+  };
+}
+
+function readLanguage(): Language {
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  if (saved === 'es' || saved === 'en') return saved;
+  return navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
+}
+
+function setLanguage(next: Language) {
+  window.localStorage.setItem(STORAGE_KEY, next);
+  listeners.forEach((notify) => notify());
+}
+
 /**
  * Comparte el idioma entre todas las páginas y lo recuerda en el navegador.
  * Primera visita: usa el idioma del navegador (inglés si no es español).
  */
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('es');
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'es' || saved === 'en') {
-      setLanguageState(saved);
-    } else if (!navigator.language.toLowerCase().startsWith('es')) {
-      setLanguageState('en');
-    }
-  }, []);
+  // El servidor siempre entrega la página en español.
+  const language = useSyncExternalStore<Language>(subscribe, readLanguage, () => 'es');
 
   // Mantiene <html lang> sincronizado (accesibilidad y traductores).
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
-
-  const setLanguage = (next: Language) => {
-    setLanguageState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
-  };
 
   return <LanguageContext.Provider value={{ language, setLanguage }}>{children}</LanguageContext.Provider>;
 }

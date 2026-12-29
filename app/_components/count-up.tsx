@@ -27,12 +27,13 @@ export function CountUp({ value, duration = 1400 }: { value: number; duration?: 
       frame = requestAnimationFrame(step);
     };
 
-    setDisplay(0);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           observer.disconnect();
           animate();
+        } else {
+          setDisplay(0); // espera en 0 hasta entrar en pantalla
         }
       },
       { threshold: 0.6 },
