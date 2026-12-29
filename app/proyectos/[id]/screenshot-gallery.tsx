@@ -56,6 +56,8 @@ export function ScreenshotGallery({
     </button>
   );
   const hasMany = screenshots.length > 1;
+  // Marco de 21:10, o más ancho si todas las capturas lo son: así no se recortan por los lados.
+  const frame = { aspectRatio: Math.max(2.1, Math.min(...screenshots.map((shot) => shot.width / shot.height))) };
 
   return (
     <div
@@ -129,7 +131,7 @@ export function ScreenshotGallery({
             style={{ transform: `translateX(-${selected * 100}%)` }}
           >
             {screenshots.map((shot, index) => (
-              <span key={shot.src} className="relative block aspect-[21/10] w-full shrink-0">
+              <span key={shot.src} style={frame} className="relative block w-full shrink-0">
                 <Image
                   src={shot.src}
                   alt=""
@@ -165,7 +167,8 @@ export function ScreenshotGallery({
               aria-label={shot.caption[language]}
               aria-current={shot === current}
               onClick={() => setSelected(screenshots.indexOf(shot))}
-              className={`relative aspect-[21/10] cursor-pointer overflow-hidden rounded-xl border-2 transition ${
+              style={frame}
+              className={`relative cursor-pointer overflow-hidden rounded-xl border-2 transition ${
                 shot === current
                   ? 'border-[var(--accent)]'
                   : 'border-[var(--line-soft)] opacity-60 hover:border-[var(--accent)] hover:opacity-100'
