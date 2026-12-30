@@ -151,5 +151,5 @@ busca o crea el cliente → pone la misma cookie JWT que usa hoy el login. No se
 - R-24 Repuestos y H&H fueron freelance sin contrato; FruitCommerce y Perfiles son personales; CUPIDO universitario.
 - Gobernación de Casanare, SIIES (Sistema Integrado Inteligente de Emergencias y Seguridad): práctica profesional en seguridad de la información (ISO/IEC 27001:2022, niveles de acceso).
 - Capturas de los proyectos en `public/projects/<id del proyecto>/` (una carpeta por proyecto) y URLs de demo si existen.
-  FruitCommerce (26/12/2026), R-24 Repuestos (27/12/2026, con datos ficticios) y Sistema nutricional (29/12/2026, con datos ficticios) ya las tienen; se registran en `screenshots` y `walkthrough` de `case-studies.ts`.
+  FruitCommerce (26/12/2026), R-24 Repuestos (27/12/2026, con datos ficticios) Sistema nutricional (29/12/2026, con datos ficticios) y Perfiles (29/12/2026, con datos ficticios; sin animación, por decisión de Johan) ya las tienen; se registran en `screenshots` y `walkthrough` de `case-studies.ts`.
 - Los repos de R-24 Repuestos y FruitCommerce son privados (se muestra "Código privado").

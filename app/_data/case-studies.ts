@@ -374,29 +374,29 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   perfiles: {
     context: {
-      es: 'La Plataforma de Inteligencia de Perfiles ayuda a una empresa a clasificar las hojas de vida de sus aspirantes. Funciona como un filtro tipo ATS: el equipo de selección escribe o elige las palabras clave y skills que busca, y el sistema encuentra y resume los perfiles que mejor encajan.',
-      en: 'The Profile Intelligence Platform helps a company screen applicants’ résumés. It works as an ATS-style filter: the hiring team types or picks the keywords and skills they need, and the system finds and summarizes the best-matching profiles.',
+      es: 'La Plataforma de Inteligencia de Perfiles acompaña a un equipo de selección de principio a fin. El equipo carga las hojas de vida en PDF y guarda la vacante una sola vez; el sistema ordena a los candidatos, explica con IA qué tan bien encaja cada uno y organiza el proceso en un tablero hasta la contratación. Las personas de las capturas son ficticias.',
+      en: 'The Profile Intelligence Platform supports a hiring team from start to finish. The team uploads PDF résumés and saves each job opening once; the system ranks the candidates, uses AI to explain how well each one fits, and organizes the process on a board through to hiring. The people in the screenshots are fictional.',
     },
     architecture: [
       {
         name: 'PDF',
-        detail: { es: 'Hojas de vida de aspirantes', en: 'Applicant résumés' },
-      },
-      {
-        name: 'Pipeline ETL',
-        detail: { es: 'Extrae, transforma y carga', en: 'Extract, transform, load' },
+        detail: { es: 'Hojas de vida, una o muchas', en: 'Résumés, one or many' },
       },
       {
         name: 'FastAPI',
-        detail: { es: 'Carga, búsqueda e insights', en: 'Upload, search, and insights' },
+        detail: { es: 'Extrae los datos y expone la API', en: 'Extracts the data and serves the API' },
       },
       {
-        name: 'PostgreSQL · Qdrant',
-        detail: { es: 'Datos y búsqueda semántica', en: 'Data and semantic search' },
+        name: 'PostgreSQL',
+        detail: { es: 'Candidatos, vacantes y proceso', en: 'Candidates, openings, and process' },
       },
       {
-        name: 'LLM',
-        detail: { es: 'Resumen de cada candidato', en: 'Summary of each candidate' },
+        name: 'Flask · Qdrant',
+        detail: { es: 'Embeddings y búsqueda semántica', en: 'Embeddings and semantic search' },
+      },
+      {
+        name: 'Gemini',
+        detail: { es: 'Evaluaciones y mensajes', en: 'Evaluations and messages' },
       },
       {
         name: 'React',
@@ -404,46 +404,146 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     components: [
-      { es: 'Carga individual y masiva de hojas de vida', en: 'Single and bulk résumé upload' },
-      { es: 'Gestión de candidatos', en: 'Candidate management' },
-      { es: 'Búsqueda por skills y palabras clave', en: 'Search by skills and keywords' },
-      { es: 'Insights y resúmenes generados con IA', en: 'AI-generated insights and summaries' },
       {
-        es: '7 servicios en Docker Compose: PostgreSQL, Qdrant, FastAPI, Flask, React, Svelte y un worker en Rust',
-        en: '7 Docker Compose services: PostgreSQL, Qdrant, FastAPI, Flask, React, Svelte, and a Rust worker',
+        es: 'Carga masiva de PDFs con avance y detección de repetidos',
+        en: 'Bulk PDF upload with progress and duplicate detection',
+      },
+      {
+        es: 'Ficha con contacto, enlaces, habilidades y proyectos',
+        en: 'Candidate record with contact details, links, skills, and projects',
+      },
+      {
+        es: 'Vacantes reutilizables: escritas, desde una plantilla o cargadas desde Word o PDF',
+        en: 'Reusable job openings: written, from a template, or loaded from Word or PDF',
+      },
+      {
+        es: 'Ranking por vacante y evaluación con IA, individual o por lotes',
+        en: 'Ranking per opening and AI evaluation, one by one or in batches',
+      },
+      {
+        es: 'Tablero del proceso con seis etapas y tarjetas que se arrastran',
+        en: 'Hiring board with six stages and draggable cards',
+      },
+      {
+        es: 'Mensajes de WhatsApp y correo redactados con IA, que se revisan antes de enviar',
+        en: 'AI-drafted WhatsApp and email messages, reviewed before sending',
+      },
+      {
+        es: 'Informes de finalistas en Excel y PDF',
+        en: 'Finalist reports in Excel and PDF',
+      },
+      {
+        es: 'Panel de resumen en Svelte y worker en Rust para cargas en paralelo',
+        en: 'Svelte summary panel and a Rust worker for parallel loads',
       },
     ],
     decisions: [
       {
-        title: { es: 'Búsqueda semántica', en: 'Semantic search' },
+        title: { es: 'Primero ordenar, después evaluar', en: 'Rank first, then evaluate' },
         text: {
-          es: 'En lugar de buscar solo coincidencias exactas, Qdrant compara el significado: encuentra perfiles relevantes aunque usen otras palabras para describir la misma skill.',
-          en: 'Instead of only matching exact words, Qdrant compares meaning: it finds relevant profiles even when they describe the same skill in different words.',
+          es: 'El ranking compara habilidades y similitud semántica sin llamar a la IA. Así, el modelo de lenguaje solo revisa a fondo a quienes mejor encajan y el cupo rinde más.',
+          en: 'The ranking compares skills and semantic similarity without calling the AI. The language model then reviews only the best matches in depth, so the quota goes further.',
         },
       },
       {
-        title: { es: 'Prompts versionados', en: 'Versioned prompts' },
+        title: { es: 'Empleo y proyectos, por separado', en: 'Jobs and projects, kept apart' },
         text: {
-          es: 'Las instrucciones para el LLM viven en archivos con versión, así se pueden mejorar sin tocar el código de la API.',
-          en: 'The LLM instructions live in versioned files, so they can be improved without touching the API code.',
+          es: 'Un proyecto propio demuestra que alguien sabe usar una tecnología, pero no son años de empleo. La evaluación los presenta aparte para no descartar a quien está empezando.',
+          en: 'A personal project shows someone can use a technology, but it is not years of employment. The evaluation presents them separately so people starting out are not ruled out.',
         },
       },
       {
-        title: { es: 'ETL separado de la API', en: 'ETL separate from the API' },
+        title: { es: 'Privacidad y menos sesgo', en: 'Privacy and less bias' },
         text: {
-          es: 'El procesamiento de PDFs corre aparte, lo que permite cargar muchas hojas de vida a la vez sin bloquear la API.',
-          en: 'PDF processing runs separately, so many résumés can be loaded at once without blocking the API.',
+          es: 'El teléfono, el correo y los enlaces no se envían a la IA. En el modo a ciegas tampoco va el nombre, y se oculta en la vacante y en los informes.',
+          en: 'Phone numbers, emails, and links are not sent to the AI. In blind mode the name is left out too, and it is hidden in the opening and the reports.',
+        },
+      },
+      {
+        title: { es: 'Un modelo de respaldo', en: 'A fallback model' },
+        text: {
+          es: 'Si el modelo principal está saturado, sin cupo o tarda demasiado, responde otro más ligero. Las evaluaciones por lotes se guardan una a una y se pueden retomar.',
+          en: 'If the main model is overloaded, out of quota, or too slow, a lighter one answers. Batch evaluations are saved one by one and can be resumed.',
         },
       },
     ],
     learnings: [
       {
-        es: 'Integrar modelos de lenguaje en un flujo real con prompts versionados.',
-        en: 'Integrating language models into a real workflow with versioned prompts.',
+        es: 'Combinar una base relacional con una vectorial: una guarda los datos y la otra encuentra lo parecido.',
+        en: 'Combining a relational and a vector database: one stores the data, the other finds what is similar.',
       },
       {
-        es: 'Búsqueda semántica con bases de datos vectoriales.',
-        en: 'Semantic search with vector databases.',
+        es: 'Probar con el modelo real y no solo con respuestas simuladas: aparecieron demoras y formatos que no esperaba.',
+        en: 'Testing with the real model, not just simulated responses: it revealed delays and formats I did not expect.',
+      },
+      {
+        es: 'Diseñar la IA como apoyo: explica sus razones y la decisión queda en manos de la persona.',
+        en: 'Designing AI as support: it explains its reasoning and leaves the decision to a person.',
+      },
+    ],
+    screenshots: [
+      {
+        src: '/projects/perfiles/ranking.webp',
+        width: 1700,
+        height: 755,
+        caption: { es: 'Candidatos ordenados según lo que pide la vacante', en: 'Candidates ranked against the job opening' },
+        group: { es: 'Vacantes y proceso', en: 'Openings & process' },
+      },
+      {
+        src: '/projects/perfiles/vacante.webp',
+        width: 1700,
+        height: 755,
+        caption: { es: 'Vacante creada desde una plantilla', en: 'Job opening created from a template' },
+        group: { es: 'Vacantes y proceso', en: 'Openings & process' },
+      },
+      {
+        src: '/projects/perfiles/tablero.webp',
+        width: 1700,
+        height: 755,
+        caption: { es: 'Tablero con las etapas del proceso', en: 'Board with the hiring stages' },
+        group: { es: 'Vacantes y proceso', en: 'Openings & process' },
+      },
+      {
+        src: '/projects/perfiles/a-ciegas.webp',
+        width: 1700,
+        height: 755,
+        caption: { es: 'Ranking a ciegas, sin nombres ni contacto', en: 'Blind ranking, without names or contact details' },
+        group: { es: 'Vacantes y proceso', en: 'Openings & process' },
+      },
+      {
+        src: '/projects/perfiles/evaluacion.webp',
+        width: 1700,
+        height: 755,
+        caption: { es: 'Evaluación con IA: puntaje, experiencia y proyectos', en: 'AI evaluation: score, experience, and projects' },
+        group: { es: 'Inteligencia artificial', en: 'Artificial intelligence' },
+      },
+      {
+        src: '/projects/perfiles/mensaje.webp',
+        width: 1700,
+        height: 755,
+        caption: { es: 'Mensaje de WhatsApp redactado con IA', en: 'AI-drafted WhatsApp message' },
+        group: { es: 'Inteligencia artificial', en: 'Artificial intelligence' },
+      },
+      {
+        src: '/projects/perfiles/carga-masiva.webp',
+        width: 1700,
+        height: 755,
+        caption: { es: 'Carga de 24 hojas de vida a la vez', en: 'Uploading 24 résumés at once' },
+        group: { es: 'Candidatos', en: 'Candidates' },
+      },
+      {
+        src: '/projects/perfiles/ficha.webp',
+        width: 1700,
+        height: 755,
+        caption: { es: 'Ficha con contacto, enlaces y proyectos', en: 'Candidate record with contact details, links, and projects' },
+        group: { es: 'Candidatos', en: 'Candidates' },
+      },
+      {
+        src: '/projects/perfiles/busqueda.webp',
+        width: 1700,
+        height: 755,
+        caption: { es: 'Búsqueda por significado, sin palabras exactas', en: 'Search by meaning, no exact words needed' },
+        group: { es: 'Candidatos', en: 'Candidates' },
       },
     ],
   },
